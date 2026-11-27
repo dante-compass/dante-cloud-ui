@@ -10,7 +10,7 @@
     <a href="https://github.com/alibaba/spring-cloud-alibaba" target="_blank"><img src="https://img.shields.io/badge/Spring%20Cloud%20Alibaba-2025.1.0.0-blue.svg?logo=alibabadotcom" alt="Spring Cloud Alibaba 2025.1.0.0"></a>
     <a href="https://github.com/Tencent/spring-cloud-tencent" target="_blank"><img src="https://img.shields.io/badge/Spring%20Cloud%20Tencent-2.2.0.0--2025.1.1-blue.svg?logo=qq" alt="Spring Cloud Tencent 2.2.0.0-2025.1.1"></a>
     <a href="https://spring.io/projects/spring-ai" target="_blank"><img src="https://img.shields.io/badge/Spring%20AI-2.1.0-blue.svg?logo=spring" alt="Spring AI 2.1.0"></a>
-    <a href="https://nacos.io/zh-cn/index.html" target="_blank"><img src="https://img.shields.io/badge/Nacos-3.3.0-brightgreen.svg?logo=alibabadotcom" alt="Nacos 3.3.0"></a>
+    <a href="https://nacos.io/zh-cn/index.html" target="_blank"><img src="https://img.shields.io/badge/Nacos-3.3.1-brightgreen.svg?logo=alibabadotcom" alt="Nacos 3.3.1"></a>
 </p>
 <p align="center">
     <a href="https://my.oschina.net/pointerv" target="_blank"><img src="https://img.shields.io/badge/Author-%E7%A0%81%E5%8C%A0%E5%90%9B-orange" alt="码匠君"></a>
@@ -28,6 +28,7 @@
     <a href="https://gitee.com/dante-compass/dante-cloud-ui"><img src="https://gitee.com/dante-compass/dante-cloud-ui/badge/star.svg?theme=dark" alt="Gitee star"></a>
     <a href="https://gitee.com/dante-compass/dante-cloud-ui"><img src="https://gitee.com/dante-compass/dante-cloud-ui/badge/fork.svg?theme=dark" alt="Gitee fork"></a>
     <a href="https://www.herodotus.cn"><img src="https://visitor-badge.laobi.icu/badge?page_id=dante-cloud&title=Total%20Visits" alt="Total Visits"></a>
+    <a href="https://hub.xerj.org/contributors/herodotus-ecosystem" target="_blank"><img src="https://hub.xerj.org/contributors/herodotus-ecosystem/badge.svg" alt="XERJ Corpus Hub contributor"></a>
 </p>
 <p align="center">
     <a href="https://atomgit.com/dromara/dante-cloud">Atomgit 仓库</a> &nbsp; | &nbsp;
