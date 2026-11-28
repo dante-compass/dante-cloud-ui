@@ -40,6 +40,6 @@
   },
   "dependencies": {
     "@mdi/js": "^7.4.47",
-    "quasar": "^2.35.5"
+    "quasar": "^2.36.0"
   }
 }

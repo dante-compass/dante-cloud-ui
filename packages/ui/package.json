@@ -17,7 +17,7 @@
     "lint": "eslint . --fix"
   },
   "dependencies": {
-    "@bpmn-io/properties-panel": "^3.59.0",
+    "@bpmn-io/properties-panel": "^3.60.2",
     "@herodotus-cloud/bpmn-apis": "workspace:^",
     "@herodotus-cloud/bpmn-designer": "workspace:^",
     "@herodotus-cloud/components": "workspace:^",
@@ -34,26 +34,26 @@
     "@stomp/stompjs": "^7.5.0",
     "@vuelidate/core": "^2.0.3",
     "@vuelidate/validators": "^2.0.4",
-    "@vueuse/core": "^15.0.0",
+    "@vueuse/core": "^15.1.0",
     "animate.css": "^4.1.1",
     "axios": "^1.21.1",
-    "bpmn-js": "^18.33.0",
+    "bpmn-js": "^18.33.1",
     "bpmn-js-token-simulation": "1.1.0",
-    "colord": "^2.14.0",
+    "colord": "^2.14.1",
     "echarts": "^6.1.0",
     "element-resize-detector": "^1.2.4",
     "js-base64": "^3.9.7",
     "rsocket-core": "1.0.0-alpha.3",
     "rsocket-websocket-client": "1.0.0-alpha.3",
     "simple-uploader.js": "^0.6.0",
-    "vue": "^3.5.45",
+    "vue": "^3.5.46",
     "vue-cookies": "^1.8.6",
-    "vue-i18n": "^11.4.22",
-    "vue-router": "^5.5.1",
+    "vue-i18n": "^11.4.24",
+    "vue-router": "^5.5.3",
     "vue-simple-uploader": "^1.0.3",
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
-    "@types/node": "26.6.6"
+    "@types/node": "26.6.11"
   }
 }
