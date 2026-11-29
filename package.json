@@ -40,7 +40,7 @@
     }
   },
   "dependencies": {
-    "@herodotus/core": "^3.1.34",
+    "@herodotus/core": "^3.1.35",
     "@quasar/extras": "^2.1.0",
     "disable-devtool": "^0.3.9",
     "filesize": "^11.0.35",
@@ -52,7 +52,7 @@
     "vue-i18n": "^11.4.24"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
+    "@changesets/cli": "^3.1.0",
     "@eslint/js": "^10.0.1",
     "@quasar/app-vite": "3.10.4",
     "@quasar/vite-plugin": "^2.0.2",
@@ -69,7 +69,7 @@
     "cross-env": "^10.1.0",
     "cz-conventional-changelog": "^3.3.0",
     "dotenv": "^18.0.10",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-vue": "^10.12.1",
     "globals": "^17.14.0",
     "husky": "^9.1.7",
@@ -77,7 +77,7 @@
     "lint-staged": "^17.6.2",
     "npm-run-all2": "^9.1.0",
     "oxfmt": "^0.80.0",
-    "rollup": "4.68.8",
+    "rollup": "4.68.9",
     "rollup-plugin-visualizer": "^7.3.0",
     "sass-embedded": "^1.108.2",
     "typescript": "6.0.3",
