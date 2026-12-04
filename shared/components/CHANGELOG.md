@@ -1,5 +1,11 @@
 # @herodotus-cloud/components
 
+## 5.1.25
+
+### Patch Changes
+
+- [重构] 前端 ContentTypeEnum 定义修改为 RequestBodyEnum 以避免产生歧义，同时增加常用 RequestBody 类型
+
 ## 5.1.24
 
 ### Patch Changes

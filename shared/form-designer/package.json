@@ -1,6 +1,6 @@
 {
   "name": "@herodotus-cloud/form-designer",
-  "version": "5.1.24",
+  "version": "5.1.25",
   "description": "",
   "keywords": [],
   "author": "",
@@ -38,7 +38,7 @@
     "@herodotus-cloud/form-apis": "workspace:^",
     "@herodotus-cloud/form-engine": "workspace:^",
     "quasar": "^2.36.0",
-    "vue": "^3.5.46",
+    "vue": "^3.5.47",
     "vuedraggable": "4.1.0"
   }
 }

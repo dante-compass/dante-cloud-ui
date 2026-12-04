@@ -3,7 +3,7 @@ import type { HttpClientOptions } from '@herodotus/core';
 import { createApi } from '@herodotus/api';
 import { createBpmnApi } from '@herodotus-cloud/bpmn-apis';
 import { createFormApi } from '@herodotus-cloud/form-apis';
-import { Axios, ContentTypeEnum, HttpConfig } from '@herodotus/core';
+import { Axios, RequestBodyEnum, HttpConfig } from '@herodotus/core';
 
 import { VARIABLES } from '@/configurations';
 import { axiosInstanceHooks } from './axios';
@@ -16,7 +16,7 @@ const http = new Axios(
   },
   axiosInstanceHooks,
   {
-    contentType: ContentTypeEnum.JSON,
+    requestBody: RequestBodyEnum.JSON,
     // 是否阻止重复请求，
     prohibitRepeatRequests: true,
     // 需要对返回数据进行处理

@@ -1,4 +1,4 @@
-import { Axios as e, ContentTypeEnum as t, ContentTypeEnum as n, HttpConfig as r, Service as i, Swal as a, moment as o, moment as s, toast as c } from "@herodotus/core";
+import { Axios as e, HttpConfig as t, RequestBodyEnum as n, RequestBodyEnum as r, Service as i, Swal as a, moment as o, moment as s, toast as c } from "@herodotus/core";
 import { endsWith as l, isEmpty as u, trimEnd as d } from "lodash-es";
 // src/lib/base/path.ts
 var f = class {
@@ -187,10 +187,10 @@ var f = class {
 	create(e) {
 		let t = new FormData();
 		t.append("deployment-name", e.deploymentName), t.append("deploy-changed-only", e.deployChangedOnly ? "true" : "false"), t.append("enable-duplicate-filtering", this.getDuplicateFiltering(e)), t.append("deployment-source", e.deploymentSource ? e.deploymentSource : "Dante Cloud UI");
-		let r = e.deploymentActivationTime ? e.deploymentActivationTime : /* @__PURE__ */ new Date();
-		t.append("deployment-activation-time", s(r).utc().format()), e.tenantId && t.append("tenant-id", e.tenantId);
+		let n = e.deploymentActivationTime ? e.deploymentActivationTime : /* @__PURE__ */ new Date();
+		t.append("deployment-activation-time", s(n).utc().format()), e.tenantId && t.append("tenant-id", e.tenantId);
 		let i = new Blob([e.resource], { type: "application/octet-stream" });
-		return t.append("data", i, (/* @__PURE__ */ new Date()).getTime() + ".bpmn"), this.getConfig().getHttp().post(this.getCreateAddress(), t, { contentType: n.MULTI_PART });
+		return t.append("data", i, (/* @__PURE__ */ new Date()).getTime() + ".bpmn"), this.getConfig().getHttp().post(this.getCreateAddress(), t, { requestBody: r.FORM_DATA });
 	}
 	redeploy(e, t) {
 		return this.getConfig().getHttp().post(this.createAddressById(e, "redeploy"), t);
@@ -599,8 +599,8 @@ var f = class {
 	user() {
 		return M.getInstance(this.config);
 	}
-}, P = (e, t) => {
-	let n = new r(e, t);
-	return N.getInstance(n);
+}, P = (e, n) => {
+	let r = new t(e, n);
+	return N.getInstance(r);
 };
-export { e as Axios, y as BaseBpmnService, N as BpmnApiResources, g as BpmnQueryByGetService, v as BpmnQueryByPostService, _ as BpmnQueryService, h as BpmnService, t as ContentTypeEnum, b as DeploymentService, O as GroupMemberService, D as GroupService, w as HistoryActivityInstanceService, T as HistoryProcessInstanceService, E as HistoryTaskService, r as HttpConfig, x as ProcessDefinitionService, S as ProcessInstanceService, m as RelationPathParamBuilder, i as Service, a as Swal, C as TaskService, j as TenantGroupService, k as TenantService, A as TenantUserService, p as UnionPathParamBuilder, M as UserService, P as createBpmnApi, o as moment, c as toast };
+export { e as Axios, y as BaseBpmnService, N as BpmnApiResources, g as BpmnQueryByGetService, v as BpmnQueryByPostService, _ as BpmnQueryService, h as BpmnService, b as DeploymentService, O as GroupMemberService, D as GroupService, w as HistoryActivityInstanceService, T as HistoryProcessInstanceService, E as HistoryTaskService, t as HttpConfig, x as ProcessDefinitionService, S as ProcessInstanceService, m as RelationPathParamBuilder, n as RequestBodyEnum, i as Service, a as Swal, C as TaskService, j as TenantGroupService, k as TenantService, A as TenantUserService, p as UnionPathParamBuilder, M as UserService, P as createBpmnApi, o as moment, c as toast };
