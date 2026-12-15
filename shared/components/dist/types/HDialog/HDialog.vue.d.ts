@@ -39,6 +39,8 @@ declare const __VLS_base: import('vue').DefineComponent<__VLS_PublicProps, {}, {
     onConfirm?: (() => any) | undefined;
     "onUpdate:loading"?: ((value: boolean) => any) | undefined;
 }>, {
+    loading: boolean;
+    modelValue: boolean;
     title: string;
     height: string;
     confirmLabel: string;

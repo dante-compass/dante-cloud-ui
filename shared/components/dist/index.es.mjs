@@ -656,7 +656,7 @@ var Y = /* @__PURE__ */ function(e) {
 			gutterWithCol: "q-col-gutter"
 		}, n = e, i = te([]), a = () => n.column ? t.column : t.row, o = (e = "", r = "") => {
 			let i = t.gutter;
-			return n.gutterCol && (i = t.gutterWithCol), r && (i = i + "-" + r), i = i + "-" + e, i;
+			return n.gutterCol && (i = t.gutterWithCol), r && (i = i + "-" + r), i = i + "-" + e;
 		}, s = () => n.justify === "none" ? "" : t.justify + "-" + n.justify, c = () => {
 			if (n.align !== "none") {
 				let e = t.align;

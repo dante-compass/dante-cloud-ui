@@ -8,10 +8,10 @@ import type {
   DeploymentRedeployRequestBody,
   DeploymentWithDefinitionsEntity,
   ResourceEntity,
-} from '@/declarations';
-import { moment } from '../utils';
-import { HttpConfig, BpmnQueryService } from '../base';
-import { ContentTypeEnum } from '@herodotus/core';
+} from "@/declarations";
+import { moment } from "../utils";
+import { HttpConfig, BpmnQueryService } from "../base";
+import { RequestBodyEnum } from "@herodotus/core";
 
 class DeploymentService extends BpmnQueryService<
   DeploymentEntity,
@@ -33,21 +33,21 @@ class DeploymentService extends BpmnQueryService<
   }
 
   public getBaseAddress(): string {
-    return this.getConfig().getBpmn() + '/deployment';
+    return this.getConfig().getBpmn() + "/deployment";
   }
 
   public getCreateAddress(): string {
-    return this.getBaseAddress() + '/create';
+    return this.getBaseAddress() + "/create";
   }
 
   private getDuplicateFiltering(data: DeploymentCreateRequestBody): string {
     if (data.deployChangedOnly) {
-      return 'true';
+      return "true";
     } else {
       if (data.enableDuplicateFiltering) {
         return String(data.enableDuplicateFiltering);
       } else {
-        return 'false';
+        return "false";
       }
     }
   }
@@ -60,23 +60,23 @@ class DeploymentService extends BpmnQueryService<
    */
   public create(data: DeploymentCreateRequestBody): Promise<AxiosHttpResult<DeploymentWithDefinitionsEntity>> {
     let formData = new FormData();
-    formData.append('deployment-name', data.deploymentName);
-    formData.append('deploy-changed-only', data.deployChangedOnly ? 'true' : 'false');
-    formData.append('enable-duplicate-filtering', this.getDuplicateFiltering(data));
-    formData.append('deployment-source', data.deploymentSource ? data.deploymentSource : 'Dante Cloud UI');
+    formData.append("deployment-name", data.deploymentName);
+    formData.append("deploy-changed-only", data.deployChangedOnly ? "true" : "false");
+    formData.append("enable-duplicate-filtering", this.getDuplicateFiltering(data));
+    formData.append("deployment-source", data.deploymentSource ? data.deploymentSource : "Dante Cloud UI");
     const activationTime = data.deploymentActivationTime ? data.deploymentActivationTime : new Date();
-    formData.append('deployment-activation-time', moment(activationTime).utc().format());
+    formData.append("deployment-activation-time", moment(activationTime).utc().format());
     if (data.tenantId) {
-      formData.append('tenant-id', data.tenantId);
+      formData.append("tenant-id", data.tenantId);
     }
 
-    let blob = new Blob([data.resource], { type: 'application/octet-stream' });
-    formData.append('data', blob, new Date().getTime() + '.bpmn');
+    let blob = new Blob([data.resource], { type: "application/octet-stream" });
+    formData.append("data", blob, new Date().getTime() + ".bpmn");
 
     return this.getConfig()
       .getHttp()
       .post<DeploymentWithDefinitionsEntity, FormData>(this.getCreateAddress(), formData, {
-        contentType: ContentTypeEnum.MULTI_PART,
+        requestBody: RequestBodyEnum.FORM_DATA,
       });
   }
 
@@ -96,10 +96,10 @@ class DeploymentService extends BpmnQueryService<
   ): Promise<AxiosHttpResult<DeploymentWithDefinitionsEntity>> {
     return this.getConfig()
       .getHttp()
-      .post<DeploymentWithDefinitionsEntity, DeploymentRedeployRequestBody>(
-        this.createAddressById(id, 'redeploy'),
-        data,
-      );
+      .post<
+        DeploymentWithDefinitionsEntity,
+        DeploymentRedeployRequestBody
+      >(this.createAddressById(id, "redeploy"), data);
   }
 
   /**
@@ -109,7 +109,7 @@ class DeploymentService extends BpmnQueryService<
    * @returns A JSON array containing all deployment resources of the given deployment
    */
   public getResources(id: string): Promise<AxiosHttpResult<Array<ResourceEntity>>> {
-    return this.getConfig().getHttp().get<Array<ResourceEntity>, string>(this.createAddressById(id, 'resources'));
+    return this.getConfig().getHttp().get<Array<ResourceEntity>, string>(this.createAddressById(id, "resources"));
   }
 
   /**
@@ -122,7 +122,7 @@ class DeploymentService extends BpmnQueryService<
   public getResource(id: string, resourceId: string): Promise<AxiosHttpResult<ResourceEntity>> {
     return this.getConfig()
       .getHttp()
-      .get<ResourceEntity, string>(this.createAddressByRelation(id, resourceId, 'resources'));
+      .get<ResourceEntity, string>(this.createAddressByRelation(id, resourceId, "resources"));
   }
 
   /**
@@ -133,7 +133,7 @@ class DeploymentService extends BpmnQueryService<
    * @returns Byte Stream.
    */
   public getBinaryResource(id: string, resourceId: string): Promise<AxiosHttpResult<string>> {
-    const address = this.createAddressByRelation(id, resourceId, 'resources') + '/data';
+    const address = this.createAddressByRelation(id, resourceId, "resources") + "/data";
     return this.getConfig().getHttp().get<string, string>(address);
   }
 
@@ -142,7 +142,7 @@ class DeploymentService extends BpmnQueryService<
    * @returns A JSON array of strings containing the IDs of registered deployments for the application.
    */
   public getRegisteredDeployments(): Promise<AxiosHttpResult<Array<string>>> {
-    const address = this.getBaseAddress() + '/registered';
+    const address = this.getBaseAddress() + "/registered";
     return this.getConfig().getHttp().get<Array<string>, string>(address);
   }
 }

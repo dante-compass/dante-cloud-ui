@@ -7,35 +7,42 @@ declare const __VLS_export: import('vue').DefineComponent<{}, {
     updateCandidateStarterUsers: (value: string | number | null) => void;
 }, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {
     HCandidateGroupTextField: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
+        modelValue: {
+            type: import('vue').PropType<string>;
+            default: string;
+        };
         label: {
             type: StringConstructor;
         };
         title: {
             type: StringConstructor;
             default: string;
-        };
-        modelValue: {
-            type: import('vue').PropType<string>;
         };
     }>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
         "update:modelValue": (value: string) => any;
     }, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
+        modelValue: {
+            type: import('vue').PropType<string>;
+            default: string;
+        };
         label: {
             type: StringConstructor;
         };
         title: {
             type: StringConstructor;
             default: string;
-        };
-        modelValue: {
-            type: import('vue').PropType<string>;
         };
     }>> & Readonly<{
         "onUpdate:modelValue"?: ((value: string) => any) | undefined;
     }>, {
         title: string;
+        modelValue: string;
     }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
     HCandidateUserTextField: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
+        modelValue: {
+            type: import('vue').PropType<string>;
+            default: string;
+        };
         selection: {
             type: import('vue').PropType<"single" | "multiple">;
             default: string;
@@ -47,13 +54,14 @@ declare const __VLS_export: import('vue').DefineComponent<{}, {
         title: {
             type: StringConstructor;
             default: string;
-        };
-        modelValue: {
-            type: import('vue').PropType<string>;
         };
     }>, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
         "update:modelValue": (value: string) => any;
     }, string, import('vue').PublicProps, Readonly<import('vue').ExtractPropTypes<{
+        modelValue: {
+            type: import('vue').PropType<string>;
+            default: string;
+        };
         selection: {
             type: import('vue').PropType<"single" | "multiple">;
             default: string;
@@ -65,15 +73,13 @@ declare const __VLS_export: import('vue').DefineComponent<{}, {
         title: {
             type: StringConstructor;
             default: string;
-        };
-        modelValue: {
-            type: import('vue').PropType<string>;
         };
     }>> & Readonly<{
         "onUpdate:modelValue"?: ((value: string) => any) | undefined;
     }>, {
         label: string;
         title: string;
+        modelValue: string;
         selection: "single" | "multiple";
     }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
     HExpansionItem: import('vue').DefineComponent<import('vue').ExtractPropTypes<{

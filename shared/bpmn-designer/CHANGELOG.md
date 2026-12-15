@@ -1,5 +1,38 @@
 # @herodotus-cloud/bpmn-designer
 
+## 5.2.0
+
+### Minor Changes
+
+- v4.2.0.0 版本发布
+
+### Patch Changes
+
+- Updated dependencies
+  - @herodotus-cloud/bpmn-apis@5.2.0
+  - @herodotus-cloud/components@5.2.0
+  - @herodotus-cloud/form-apis@5.2.0
+
+## 5.1.25
+
+### Patch Changes
+
+- [重构] 前端 ContentTypeEnum 定义修改为 RequestBodyEnum 以避免产生歧义，同时增加常用 RequestBody 类型
+- Updated dependencies
+  - @herodotus-cloud/bpmn-apis@5.1.25
+  - @herodotus-cloud/components@5.1.25
+  - @herodotus-cloud/form-apis@5.1.25
+
+## 5.1.24
+
+### Patch Changes
+
+- 升级依赖包，重新编译库。
+- Updated dependencies
+  - @herodotus-cloud/bpmn-apis@5.1.24
+  - @herodotus-cloud/components@5.1.24
+  - @herodotus-cloud/form-apis@5.1.24
+
 ## 5.1.23
 
 ### Patch Changes

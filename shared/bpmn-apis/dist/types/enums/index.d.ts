@@ -1,1 +1,1 @@
-export { ContentTypeEnum } from '@herodotus/core';
+export { RequestBodyEnum } from '@herodotus/core';
