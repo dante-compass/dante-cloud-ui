@@ -45,7 +45,7 @@ var f = class {
 	}
 	build() {
 		let e = this.getWellFormedAddress();
-		return e += "/" + this.id, e = this.appendAction(e), e += "/" + this.relationId, e;
+		return e += "/" + this.id, e = this.appendAction(e), e += "/" + this.relationId;
 	}
 }, h = class extends i {
 	getCountAddress() {

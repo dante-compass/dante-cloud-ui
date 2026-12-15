@@ -1,5 +1,18 @@
 # @herodotus-cloud/bpmn-designer
 
+## 5.2.0
+
+### Minor Changes
+
+- v4.2.0.0 版本发布
+
+### Patch Changes
+
+- Updated dependencies
+  - @herodotus-cloud/bpmn-apis@5.2.0
+  - @herodotus-cloud/components@5.2.0
+  - @herodotus-cloud/form-apis@5.2.0
+
 ## 5.1.25
 
 ### Patch Changes

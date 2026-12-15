@@ -14,6 +14,7 @@ declare const __VLS_export: import('vue').DefineComponent<__VLS_PublicProps, {},
     "onUpdate:modelValue"?: ((value: string | number | boolean) => any) | undefined;
 }>, {
     color: string;
+    modelValue: string | number | boolean;
     trueValue: string | number | boolean;
     falseValue: string | number | boolean;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, false, {}, any>;
