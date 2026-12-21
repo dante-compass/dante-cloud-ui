@@ -26,6 +26,7 @@
     ></h-text-field>
     <h-text-field v-model="editedItem.title" name="title" label="显示标题" placeholder="请输入显示标题"></h-text-field>
     <h-icon-select v-model="editedItem.icon" label="显示图标"></h-icon-select>
+    <h-icon-select v-model="editedItem.activatedIcon" label="激活图标"></h-icon-select>
     <h-text-field
       v-model="editedItem.component"
       name="component"

@@ -41,6 +41,16 @@
         </q-td>
       </template>
 
+      <template #body-cell-activatedIcon="props">
+        <q-td key="activatedIcon" :props="props">
+          <h-action-button
+            color="primary"
+            :icon="props.row.activatedIcon"
+            :tooltip="props.row.activatedIcon"
+          ></h-action-button>
+        </q-td>
+      </template>
+
       <template #body-cell-isHaveChild="props">
         <q-td key="isHaveChild" :props="props">
           <h-column-boolean :value="props.row.isHaveChild"></h-column-boolean>
@@ -132,6 +142,7 @@ const headers: QTableColumnProps = [
   { name: 'clientType', field: 'clientType', align: 'center', label: '应用类型' },
   { name: 'menuScenario', field: 'menuScenario', align: 'center', label: '菜单场景' },
   { name: 'icon', field: 'icon', align: 'center', label: '图标' },
+  { name: 'activatedIcon', field: 'activatedIcon', align: 'center', label: '激活图标' },
   { name: 'isHaveChild', field: 'isHaveChild', align: 'center', label: '有子节点' },
   { name: 'isHideAllChild', field: 'isHideAllChild', align: 'center', label: '隐藏下级节点' },
   { name: 'isDetailContent', field: 'isDetailContent', align: 'center', label: '三级路由' },

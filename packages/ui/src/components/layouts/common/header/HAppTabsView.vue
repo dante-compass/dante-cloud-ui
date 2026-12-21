@@ -52,15 +52,15 @@
 </template>
 
 <script setup lang="ts">
-import { useRoute } from "vue-router";
-import { storeToRefs } from "pinia";
+import { useRoute } from 'vue-router';
+import { storeToRefs } from 'pinia';
 
-import type { Tab } from "@herodotus/framework";
+import type { Tab } from '@herodotus/framework';
 
-import { useTabsViewStore } from "@herodotus/framework";
-import { refreshTabInjectionKey } from "@/composables/symbols";
+import { useTabsViewStore } from '@herodotus/framework';
+import { refreshTabInjectionKey } from '@/composables/symbols';
 
-defineOptions({ name: "HAppTabsView" });
+defineOptions({ name: 'HAppTabsView' });
 
 const route = useRoute();
 
@@ -106,6 +106,8 @@ const onCloseRightTabs = () => {
 };
 
 const onRefresh = () => {
-  refreshTab && refreshTab();
+  if (refreshTab) {
+    refreshTab();
+  }
 };
 </script>
