@@ -25,17 +25,16 @@ var e = [
 	"HLabelItem",
 	"HVisibilityButton"
 ];
-function t(t) {
-	return e.includes(t);
-}
-function n() {
+function t() {
 	return {
 		type: "component",
-		resolve: (e) => {
-			if (e.startsWith("H") && t(e)) {
-				let t = e, n = ["@herodotus-cloud/components/style.css"];
+		resolve: (t) => {
+			if (t.startsWith("H") && function(t) {
+				return e.includes(t);
+			}(t)) {
+				let e = t, n = ["@herodotus-cloud/components/style.css"];
 				return {
-					name: t,
+					name: e,
 					from: "@herodotus-cloud/components",
 					sideEffects: n.length > 0 ? n : void 0
 				};
@@ -43,4 +42,4 @@ function n() {
 		}
 	};
 }
-export { n as HerodotusComponentResolver, n as default };
+export { t as HerodotusComponentResolver, t as default };

@@ -32,11 +32,10 @@
 </template>
 
 <script setup lang="ts">
-import type { RouteLocationAsPathGeneric } from 'vue-router';
 import type { MenuItem } from '@herodotus/framework';
 
 import { useTabsViewStore } from '@herodotus/framework';
-import { useRoute } from 'vue-router';
+
 import { isEmpty, findIndex } from 'lodash-es';
 
 defineOptions({ name: 'LayoutMenuItems' });
@@ -49,29 +48,14 @@ interface Props {
 defineProps<Props>();
 
 const tabsViewStore = useTabsViewStore();
-const thisRoute = useRoute();
 
 const currentActiveTab = computed(() => {
   return tabsViewStore.activatedTab;
 });
 
-const getRoutePath = (item: MenuItem) => {
-  const currentItem = markRaw(item);
-  if (currentItem.to) {
-    const to = currentItem.to as RouteLocationAsPathGeneric;
-    return to.path;
-  }
-
-  return item.to;
-};
-
 const isActive = (item: MenuItem) => {
-  const path = getRoutePath(item);
-
   if (item.children) {
     const index = findIndex(item.children, (subItem) => {
-      console.log('----subItem-----', subItem);
-      console.log('----tab-----', currentActiveTab.value);
       return subItem.title === currentActiveTab.value.meta.title;
     });
     return index !== -1;

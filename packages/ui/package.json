@@ -42,7 +42,7 @@
     "colord": "^2.14.1",
     "echarts": "^6.1.0",
     "element-resize-detector": "^1.2.4",
-    "js-base64": "^3.9.10",
+    "js-base64": "^3.9.11",
     "rsocket-core": "1.0.0-alpha.3",
     "rsocket-websocket-client": "1.0.0-alpha.3",
     "simple-uploader.js": "^0.6.0",

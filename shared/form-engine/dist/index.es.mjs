@@ -413,7 +413,11 @@ var y = (e) => "onUpdate:" + e, b = (e) => "update:" + e, x = (e, t, n) => {
 		let n = e.schemas;
 		return () => C(n, e, t);
 	}
-}), A = i({
+}), A = /*#__PURE__*/ ((e, t) => {
+	let n = e.__vccOpts || e;
+	for (let [e, r] of t) n[e] = r;
+	return n;
+})(i({
 	name: "HRendererForm",
 	props: {
 		modelValue: {
@@ -455,13 +459,7 @@ var y = (e) => "onUpdate:" + e, b = (e) => "update:" + e, x = (e, t, n) => {
 			state: o
 		};
 	}
-}), j = (e, t) => {
-	let n = e.__vccOpts || e;
-	for (let [e, r] of t) n[e] = r;
-	return n;
-};
-// src/components/HRendererForm.vue
-function M(t, i, a, s, l, u) {
+}), [["render", function(t, i, a, s, l, u) {
 	let d = k;
 	return o(!0), n(e, null, c(t.elements, (e) => (o(), n("div", { key: e.id }, [r(d, {
 		modelValue: t.state[t.getDefaultModel(e).name],
@@ -472,21 +470,20 @@ function M(t, i, a, s, l, u) {
 		"onUpdate:modelValue",
 		"schemas"
 	])]))), 128);
-}
-var N = /*#__PURE__*/ j(A, [["render", M]]);
-N.install = (e) => {
-	e.component(N.name, N);
+}]]);
+A.install = (e) => {
+	e.component(A.name, A);
 }, k.install = (e) => {
 	e.component(k.name, k);
 };
 // src/index.ts
-var P = [
+var j = [
 	m,
 	v,
 	g,
 	_,
 	h
-], F = [k, N], I = { install: (e) => {
-	F.map((t) => e.component(t.name, t)), P.map((t) => e.component(t.name, t));
+], M = [k, A], N = { install: (e) => {
+	M.map((t) => e.component(t.name, t)), j.map((t) => e.component(t.name, t));
 } };
-export { O as ElementUtils, k as HRendererEngine, N as HRendererForm, w as SCHEMA_DEFINITIONS, D as WIDGET_DEFINITIONS, I as default, C as renderSchema };
+export { O as ElementUtils, k as HRendererEngine, A as HRendererForm, w as SCHEMA_DEFINITIONS, D as WIDGET_DEFINITIONS, N as default, C as renderSchema };
