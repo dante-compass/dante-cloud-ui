@@ -1,13 +1,13 @@
-import { QBtn as e, QCard as t, QCardActions as n, QCardSection as r, QDialog as i, QDrawer as a, QExpansionItem as o, QHeader as s, QIcon as c, QInput as l, QLayout as u, QList as d, QPage as f, QPageContainer as p, QPopupEdit as m, QSeparator as h, QSpace as g, QTab as _, QTabPanel as v, QTabPanels as y, QTable as ee, QTabs as te, QTd as ne, QToolbar as re, QToolbarTitle as ie, QTr as ae } from "quasar";
-import { Fragment as oe, computed as b, createBlock as x, createCommentVNode as se, createElementBlock as S, createElementVNode as C, createSlots as ce, createTextVNode as w, createVNode as T, defineComponent as E, mergeProps as le, normalizeClass as ue, normalizeStyle as de, onUnmounted as et, openBlock as D, ref as O, renderList as tt, renderSlot as k, resolveComponent as A, resolveDynamicComponent as nt, shallowRef as j, toDisplayString as M, unref as N, watch as P, withCtx as F } from "vue";
-import { defineStore as I, storeToRefs as rt } from "pinia";
-import { isEmpty as L, remove as it } from "lodash-es";
-import { Swal as at, Swal as ot, toast as st, toast as ct } from "@herodotus/core";
-import { ElementUtils as R, HRendererEngine as lt, HRendererForm as ut, WIDGET_DEFINITIONS as z } from "@herodotus-cloud/form-engine";
-import { HSwitch as B, HTextField as V } from "@herodotus-cloud/components";
-import H from "vuedraggable";
+import { QBtn as T, QCard as F, QCardActions as L, QCardSection as R, QDialog as i, QDrawer as a, QExpansionItem as o, QHeader as s, QIcon as c, QInput as l, QLayout as u, QList as d, QPage as f, QPageContainer as p, QPopupEdit as m, QSeparator as h, QSpace as g, QTab as _, QTabPanel as v, QTabPanels as ee, QTable as te, QTabs as ne, QTd as re, QToolbar as ie, QToolbarTitle as ae, QTr as oe } from "quasar";
+import { Fragment as se, computed as y, createBlock as b, createCommentVNode as ce, createElementBlock as x, createElementVNode as S, createSlots as le, createTextVNode as C, createVNode as w, defineComponent as e, mergeProps as ue, normalizeClass as de, normalizeStyle as et, onUnmounted as tt, openBlock as E, ref as D, renderList as nt, renderSlot as O, resolveComponent as k, resolveDynamicComponent as rt, shallowRef as A, toDisplayString as j, unref as M, watch as N, withCtx as P } from "vue";
+import { defineStore as t, storeToRefs as it } from "pinia";
+import { isEmpty as I, remove as at } from "lodash-es";
+import { Swal as n, Swal as ot, toast as r, toast as st } from "@herodotus/core";
+import { ElementUtils as ct, HRendererEngine as lt, HRendererForm as ut, WIDGET_DEFINITIONS as dt } from "@herodotus-cloud/form-engine";
+import { HSwitch as z, HTextField as B } from "@herodotus-cloud/components";
+import V from "vuedraggable";
 // src/stores/canvas.ts
-var U = I("FormDesignerCanvas", {
+var H = t("FormDesignerCanvas", {
 	state: () => ({
 		isClosed: !1,
 		canvasElements: [],
@@ -19,24 +19,24 @@ var U = I("FormDesignerCanvas", {
 	}),
 	getters: {
 		isSelected(e) {
-			return (t) => !L(e.selectedElement) && e.selectedElement.id ? e.selectedElement.config.renderKey === t : !1;
+			return (t) => !I(e.selectedElement) && e.selectedElement.id ? e.selectedElement.config.renderKey === t : !1;
 		},
-		isEmptyCanvas: (e) => L(e.canvasElements),
+		isEmptyCanvas: (e) => I(e.canvasElements),
 		getElements: (e) => e.canvasElements,
 		currentSchema() {
-			return !L(this.selectedElement) && !L(this.selectedElement.schema) ? this.selectedElement.schema : {};
+			return !I(this.selectedElement) && !I(this.selectedElement.schema) ? this.selectedElement.schema : {};
 		},
 		currentConfig() {
-			return !L(this.selectedElement) && !L(this.selectedElement.config) ? this.selectedElement.config : {};
+			return !I(this.selectedElement) && !I(this.selectedElement.config) ? this.selectedElement.config : {};
 		},
 		currentPanel() {
-			return !L(this.currentConfig) && !L(this.currentConfig.panel) ? this.currentConfig.panel : "INFORMATION_PANEL";
+			return !I(this.currentConfig) && !I(this.currentConfig.panel) ? this.currentConfig.panel : "INFORMATION_PANEL";
 		},
 		isInformationPanel() {
 			return this.currentPanel === "INFORMATION_PANEL";
 		},
 		condition() {
-			return L(this.sheet.condition) && (this.sheet.condition = {
+			return I(this.sheet.condition) && (this.sheet.condition = {
 				variable: "",
 				options: []
 			}), this.sheet.condition;
@@ -47,10 +47,10 @@ var U = I("FormDesignerCanvas", {
 			this.selectedElement = e;
 		},
 		selectFirstElement() {
-			L(this.canvasElements) || this.selectElement(this.canvasElements[0]);
+			I(this.canvasElements) || this.selectElement(this.canvasElements[0]);
 		},
 		loading(e) {
-			L(e.modeler) || (this.canvasElements = e.modeler.elements, this.sheet = e.modeler.sheet), this.id = e.id, this.name = e.name, this.activityName = e.activityName, this.selectFirstElement();
+			I(e.modeler) || (this.canvasElements = e.modeler.elements, this.sheet = e.modeler.sheet), this.id = e.id, this.name = e.name, this.activityName = e.activityName, this.selectFirstElement();
 		},
 		compose() {
 			return {
@@ -67,19 +67,23 @@ var U = I("FormDesignerCanvas", {
 			this.canvasElements === void 0 && (this.canvasElements = []), this.canvasElements.push(e), this.selectElement(e);
 		},
 		removeElement(e) {
-			!L(this.canvasElements) && e.id && (it(this.canvasElements, (t) => t.id === e.id), this.selectFirstElement());
+			!I(this.canvasElements) && e.id && (at(this.canvasElements, (t) => t.id === e.id), this.selectFirstElement());
 		}
 	}
-}), W = I("FormDesignerResources", {
+}), 
+// src/stores/resources.ts
+U = t("FormDesignerResources", {
 	state: () => ({ resources: {} }),
 	getters: { dynamicForm: (e) => e.resources.dynamicForm() },
 	actions: { init(e) {
 		this.resources = e;
 	} }
-}), dt = E({
+}), 
+// src/components/canvas-toolbar/HFormInformation.vue?vue&type=script&lang.ts
+en = e({
 	name: "HFormInformation",
 	setup() {
-		let { id: e, name: t, activityName: n } = U(), r = O(null), i = O(null);
+		let { id: e, name: t, activityName: n } = H(), r = D(null), i = D(null);
 		return {
 			id: e,
 			name: t,
@@ -92,22 +96,26 @@ var U = I("FormDesignerCanvas", {
 			}
 		};
 	}
-}), G = (e, t) => {
+}), 
+// \0plugin-vue:export-helper
+W = (e, t) => {
 	let n = e.__vccOpts || e;
 	for (let [e, r] of t) n[e] = r;
 	return n;
-}, K = /*#__PURE__*/ G(dt, [["render", function(e, t, n, r, i, a) {
+}, G = /*#__PURE__*/ W(en, [["render", 
+// src/components/canvas-toolbar/HFormInformation.vue
+function(e, t, n, r, i, a) {
 	let o = l, s = d;
-	return D(), x(s, null, {
-		default: F(() => [
-			T(o, {
+	return E(), b(s, null, {
+		default: P(() => [
+			w(o, {
 				modelValue: e.id,
 				"onUpdate:modelValue": t[0] ||= (t) => e.id = t,
 				dense: "",
 				outlined: "",
 				label: "ID"
 			}, null, 8, ["modelValue"]),
-			T(o, {
+			w(o, {
 				ref: "nameRef",
 				modelValue: e.name,
 				"onUpdate:modelValue": t[1] ||= (t) => e.name = t,
@@ -116,7 +124,7 @@ var U = I("FormDesignerCanvas", {
 				label: "表单名称",
 				rules: [(e) => !!e || "表单名称不能为空"]
 			}, null, 8, ["modelValue", "rules"]),
-			T(o, {
+			w(o, {
 				ref: "activityNameRef",
 				modelValue: e.activityName,
 				"onUpdate:modelValue": t[2] ||= (t) => e.activityName = t,
@@ -128,9 +136,9 @@ var U = I("FormDesignerCanvas", {
 		]),
 		_: 1
 	});
-}]]), q = /*#__PURE__*/ G(E({
+}]]), K = /*#__PURE__*/ W(e({
 	name: "HFormUploadDialog",
-	components: { HFormInformation: K },
+	components: { HFormInformation: G },
 	props: { modelValue: {
 		type: Boolean,
 		default: !1
@@ -141,12 +149,12 @@ var U = I("FormDesignerCanvas", {
 		"save"
 	],
 	setup(e, { emit: t }) {
-		let n = b({
+		let n = y({
 			get: () => e.modelValue,
 			set: (e) => {
 				t("update:modelValue", e);
 			}
-		}), r = O(null), i = W(), a = U(), o = () => {
+		}), r = D(null), i = U(), a = H(), o = () => {
 			ot.fire({
 				title: "保存成功！",
 				text: "您是否需要关闭设计器？",
@@ -170,51 +178,53 @@ var U = I("FormDesignerCanvas", {
 					i.dynamicForm.saveOrUpdate(e).then((e) => {
 						n.value = !1, o();
 					}).catch((e) => {
-						n.value = !1, ct.error("保存失败！");
+						n.value = !1, st.error("保存失败！");
 					});
 				}
 			},
 			infoRef: r
 		};
 	}
-}), [["render", function(a, o, s, c, l, u) {
-	let d = g, f = e, p = r, m = K, h = n, _ = t, v = i;
-	return D(), x(v, {
-		modelValue: a.isOpen,
-		"onUpdate:modelValue": o[3] ||= (e) => a.isOpen = e,
+}), [["render", 
+// src/components/canvas-toolbar/HFormUploadDialog.vue
+function(e, t, n, r, a, o) {
+	let s = g, c = T, l = R, u = G, d = L, f = F, p = i;
+	return E(), b(p, {
+		modelValue: e.isOpen,
+		"onUpdate:modelValue": t[3] ||= (t) => e.isOpen = t,
 		persistent: "",
 		"transition-show": "scale",
 		"transition-hide": "scale"
 	}, {
-		default: F(() => [T(_, { style: { width: "20vw" } }, {
-			default: F(() => [
-				T(p, { class: "row items-center q-pb-none" }, {
-					default: F(() => [
-						o[4] ||= C("div", { class: "text-h6" }, "上传表单", -1),
-						T(d),
-						T(f, {
+		default: P(() => [w(f, { style: { width: "20vw" } }, {
+			default: P(() => [
+				w(l, { class: "row items-center q-pb-none" }, {
+					default: P(() => [
+						t[4] ||= S("div", { class: "text-h6" }, "上传表单", -1),
+						w(s),
+						w(c, {
 							icon: "close",
 							flat: "",
 							round: "",
 							dense: "",
-							onClick: o[0] ||= (e) => a.isOpen = !1
+							onClick: t[0] ||= (t) => e.isOpen = !1
 						})
 					]),
 					_: 1
 				}),
-				T(p, null, {
-					default: F(() => [T(m, { ref: "infoRef" }, null, 512)]),
+				w(l, null, {
+					default: P(() => [w(u, { ref: "infoRef" }, null, 512)]),
 					_: 1
 				}),
-				T(h, { align: "right" }, {
-					default: F(() => [T(f, {
+				w(d, { align: "right" }, {
+					default: P(() => [w(c, {
 						label: "取消",
 						color: "red",
-						onClick: o[1] ||= (e) => a.isOpen = !1
-					}), T(f, {
+						onClick: t[1] ||= (t) => e.isOpen = !1
+					}), w(c, {
 						label: "保存",
 						color: "primary",
-						onClick: o[2] ||= (e) => a.onSave()
+						onClick: t[2] ||= (t) => e.onSave()
 					})]),
 					_: 1
 				})
@@ -223,40 +233,44 @@ var U = I("FormDesignerCanvas", {
 		})]),
 		_: 1
 	}, 8, ["modelValue"]);
-}]]), J = /*#__PURE__*/ G(E({ name: "HCanvasLayout" }), [["render", function(e, n, r, i, a, o) {
-	let s = t, c = f, l = p;
-	return D(), x(l, null, {
-		default: F(() => [T(c, null, {
-			default: F(() => [T(s, { class: "q-ma-md" }, {
-				default: F(() => [k(e.$slots, "default")]),
+}]]), q = /*#__PURE__*/ W(e({ name: "HCanvasLayout" }), [["render", 
+// src/components/library/HCanvasLayout.vue
+function(e, t, n, r, i, a) {
+	let o = F, s = f, c = p;
+	return E(), b(c, null, {
+		default: P(() => [w(s, null, {
+			default: P(() => [w(o, { class: "q-ma-md" }, {
+				default: P(() => [O(e.$slots, "default")]),
 				_: 3
 			})]),
 			_: 3
 		})]),
 		_: 3
 	});
-}]]), Y = /*#__PURE__*/ G(E({
+}]]), J = /*#__PURE__*/ W(e({
 	name: "HExpansionItem",
 	props: { headerClass: {
 		type: String,
 		default: "text-primary"
 	} }
-}), [["render", function(e, n, i, a, s, c) {
-	let l = r, u = t, d = o;
-	return D(), x(d, le({
+}), [["render", 
+// src/components/library/HExpansionItem.vue
+function(e, t, n, r, i, a) {
+	let s = R, c = F, l = o;
+	return E(), b(l, ue({
 		"expand-separator": "",
 		"header-class": e.headerClass
 	}, e.$attrs), {
-		default: F(() => [T(u, null, {
-			default: F(() => [T(l, null, {
-				default: F(() => [k(e.$slots, "default")]),
+		default: P(() => [w(c, null, {
+			default: P(() => [w(s, null, {
+				default: P(() => [O(e.$slots, "default")]),
 				_: 3
 			})]),
 			_: 3
 		})]),
 		_: 3
 	}, 16, ["header-class"]);
-}]]), X = /*#__PURE__*/ G(E({
+}]]), Y = /*#__PURE__*/ W(e({
 	name: "HFormPreviewDialog",
 	components: { HRendererForm: ut },
 	props: { modelValue: {
@@ -265,7 +279,7 @@ var U = I("FormDesignerCanvas", {
 	} },
 	emits: ["update:modelValue"],
 	setup(e, { emit: t }) {
-		let { canvasElements: n } = U(), r = b({
+		let { canvasElements: n } = H(), r = y({
 			get: () => e.modelValue,
 			set: (e) => {
 				t("update:modelValue", e);
@@ -273,54 +287,56 @@ var U = I("FormDesignerCanvas", {
 		});
 		return {
 			isOpen: r,
-			state: O({}),
+			state: D({}),
 			canvasElements: n,
 			onClose: () => {
 				r.value = !1;
 			}
 		};
 	}
-}), [["render", function(a, o, s, c, l, u) {
-	let d = g, f = e, p = r, m = A("h-renderer-form"), h = n, _ = t, v = i;
-	return D(), x(v, {
-		modelValue: a.isOpen,
-		"onUpdate:modelValue": o[3] ||= (e) => a.isOpen = e,
+}), [["render", 
+// src/components/canvas-toolbar/HFormPreviewDialog.vue
+function(e, t, n, r, a, o) {
+	let s = g, c = T, l = R, u = k("h-renderer-form"), d = L, f = F, p = i;
+	return E(), b(p, {
+		modelValue: e.isOpen,
+		"onUpdate:modelValue": t[3] ||= (t) => e.isOpen = t,
 		persistent: "",
 		"transition-show": "scale",
 		"transition-hide": "scale"
 	}, {
-		default: F(() => [T(_, null, {
-			default: F(() => [
-				T(p, { class: "row items-center q-pb-none" }, {
-					default: F(() => [
-						o[4] ||= C("div", { class: "text-h6" }, "预览", -1),
-						T(d),
-						T(f, {
+		default: P(() => [w(f, null, {
+			default: P(() => [
+				w(l, { class: "row items-center q-pb-none" }, {
+					default: P(() => [
+						t[4] ||= S("div", { class: "text-h6" }, "预览", -1),
+						w(s),
+						w(c, {
 							icon: "close",
 							flat: "",
 							round: "",
 							dense: "",
-							onClick: o[0] ||= (e) => a.onClose()
+							onClick: t[0] ||= (t) => e.onClose()
 						})
 					]),
 					_: 1
 				}),
-				T(p, null, {
-					default: F(() => [T(m, {
-						modelValue: a.state,
-						"onUpdate:modelValue": o[1] ||= (e) => a.state = e,
-						elements: a.canvasElements
+				w(l, null, {
+					default: P(() => [w(u, {
+						modelValue: e.state,
+						"onUpdate:modelValue": t[1] ||= (t) => e.state = t,
+						elements: e.canvasElements
 					}, null, 8, ["modelValue", "elements"])]),
 					_: 1
 				}),
-				T(h, {
+				w(d, {
 					align: "right",
 					class: "bg-white text-red"
 				}, {
-					default: F(() => [T(f, {
+					default: P(() => [w(c, {
 						flat: "",
 						label: "确定",
-						onClick: o[2] ||= (e) => a.onClose()
+						onClick: t[2] ||= (t) => e.onClose()
 					})]),
 					_: 1
 				})
@@ -329,7 +345,7 @@ var U = I("FormDesignerCanvas", {
 		})]),
 		_: 1
 	}, 8, ["modelValue"]);
-}]]), Z = /*#__PURE__*/ G(E({
+}]]), X = /*#__PURE__*/ W(e({
 	name: "HCanvasElement",
 	components: { HRendererEngine: lt },
 	props: {
@@ -343,44 +359,46 @@ var U = I("FormDesignerCanvas", {
 		}
 	},
 	setup(e) {
-		let t = O(!1), n = U();
+		let t = D(!1), n = H();
 		return {
 			isHover: t,
-			schemas: b(() => [e.element.schema]),
-			isSelected: b(() => n.isSelected(e.selectedId)),
+			schemas: y(() => [e.element.schema]),
+			isSelected: y(() => n.isSelected(e.selectedId)),
 			onDelete: () => {
 				n.removeElement(e.element);
 			}
 		};
 	}
-}), [["render", function(r, i, a, o, s, c) {
-	let l = A("h-renderer-engine"), u = e, d = n, f = t;
-	return D(), x(f, {
-		class: ue([r.isSelected && !r.isHover ? "canvas-item-selected" : "canvas-item"]),
-		onMouseover: i[0] ||= (e) => r.isHover = !0,
-		onMouseleave: i[1] ||= (e) => r.isHover = !1
+}), [["render", 
+// src/components/canvas/HCanvasElement.vue
+function(e, t, n, r, i, a) {
+	let o = k("h-renderer-engine"), s = T, c = L, l = F;
+	return E(), b(l, {
+		class: de([e.isSelected && !e.isHover ? "canvas-item-selected" : "canvas-item"]),
+		onMouseover: t[0] ||= (t) => e.isHover = !0,
+		onMouseleave: t[1] ||= (t) => e.isHover = !1
 	}, {
-		default: F(() => [T(l, { schemas: r.schemas }, null, 8, ["schemas"]), r.isHover ? (D(), x(d, {
+		default: P(() => [w(o, { schemas: e.schemas }, null, 8, ["schemas"]), e.isHover ? (E(), b(c, {
 			key: 0,
 			class: "justify-end q-pa-none"
 		}, {
-			default: F(() => [
-				T(u, {
+			default: P(() => [
+				w(s, {
 					flat: "",
 					round: "",
 					size: "sm",
 					color: "red",
 					icon: "mdi-delete",
-					onClick: r.onDelete
+					onClick: e.onDelete
 				}, null, 8, ["onClick"]),
-				T(u, {
+				w(s, {
 					flat: "",
 					round: "",
 					size: "sm",
 					color: "accent",
 					icon: "bookmark"
 				}),
-				T(u, {
+				w(s, {
 					flat: "",
 					round: "",
 					size: "sm",
@@ -389,37 +407,39 @@ var U = I("FormDesignerCanvas", {
 				})
 			]),
 			_: 1
-		})) : se("", !0)]),
+		})) : ce("", !0)]),
 		_: 1
 	}, 8, ["class"]);
-}], ["__scopeId", "data-v-8129af03"]]), en = /*#__PURE__*/ G(E({
+}], ["__scopeId", "data-v-8129af03"]]), Z = /*#__PURE__*/ W(e({
 	name: "HCanvasContainer",
 	components: {
-		Draggable: H,
-		HCanvasElement: Z,
-		HCanvasLayout: J
+		Draggable: V,
+		HCanvasElement: X,
+		HCanvasLayout: q
 	},
 	setup(e) {
-		let t = U(), { canvasElements: n } = t;
+		let t = H(), { canvasElements: n } = t;
 		return {
-			isEmptyCanvas: b(() => t.isEmptyCanvas),
+			isEmptyCanvas: y(() => t.isEmptyCanvas),
 			canvasElements: n,
 			onSelectedItem: (e) => {
 				t.selectElement(e);
 			}
 		};
 	}
-}), [["render", function(e, t, n, r, i, a) {
-	let o = Z, s = A("draggable"), c = J;
-	return D(), x(c, null, {
-		default: F(() => [T(s, {
+}), [["render", 
+// src/components/canvas/HCanvasContainer.vue
+function(e, t, n, r, i, a) {
+	let o = X, s = k("draggable"), c = q;
+	return E(), b(c, null, {
+		default: P(() => [w(s, {
 			"item-key": "id",
 			list: e.canvasElements,
 			animation: 300,
 			group: "widgetGroup",
 			class: "canvas-container"
-		}, ce({
-			item: F(({ element: t }) => [(D(), x(o, {
+		}, le({
+			item: P(({ element: t }) => [(E(), b(o, {
 				element: t,
 				key: t.config.renderKey,
 				"selected-id": t.config.renderKey,
@@ -432,40 +452,44 @@ var U = I("FormDesignerCanvas", {
 			_: 2
 		}, [e.isEmptyCanvas ? {
 			name: "footer",
-			fn: F(() => [t[0] ||= C("div", { class: "row text-center canvas-container" }, [C("div", { class: "col-12 self-center text-h6 text-weight-medium text-grey-5" }, "从左侧拖拽或点击来添加字段")], -1)]),
+			fn: P(() => [t[0] ||= S("div", { class: "row text-center canvas-container" }, [S("div", { class: "col-12 self-center text-h6 text-weight-medium text-grey-5" }, "从左侧拖拽或点击来添加字段")], -1)]),
 			key: "0"
 		} : void 0]), 1032, ["list"])]),
 		_: 1
 	});
-}], ["__scopeId", "data-v-768a54ef"]]), Q = {
+}], ["__scopeId", "data-v-768a54ef"]]), 
+// src/lib/constants/index.ts
+Q = {
 	HideBottomSpace: "hide-bottom-space",
 	ItemAligned: "item-aligned"
-}, tn = { class: "q-gutter-y-sm column" }, nn = { class: "q-gutter-y-sm column" }, rn = /* @__PURE__ */ E({
+}, 
+// src/components/property-panels/HDatePanel.vue?vue&type=script&setup=true&lang.ts
+tn = { class: "q-gutter-y-sm column" }, nn = { class: "q-gutter-y-sm column" }, rn = /*@__PURE__*/ e({
 	name: "HDatePanel",
 	components: {
-		HExpansionItem: Y,
-		HSwitch: B,
-		HTextField: V
+		HExpansionItem: J,
+		HSwitch: z,
+		HTextField: B
 	},
 	__name: "HDatePanel",
 	props: { schema: {} },
 	setup(e) {
-		let t = e, n = Q, r = b(() => t.schema.attrs), i = b(() => t.schema.models);
+		let t = e, n = Q, r = y(() => t.schema.attrs), i = y(() => t.schema.models);
 		return (e, t) => {
 			let a = d;
-			return D(), x(a, { bordered: "" }, {
-				default: F(() => [
-					T(N(Y), {
+			return E(), b(a, { bordered: "" }, {
+				default: P(() => [
+					w(M(J), {
 						icon: "mdi-information",
 						label: "常规",
 						"default-opened": ""
 					}, {
-						default: F(() => [T(N(V), {
+						default: P(() => [w(M(B), {
 							modelValue: i.value.modelValue.name,
 							"onUpdate:modelValue": t[0] ||= (e) => i.value.modelValue.name = e,
 							dense: "",
 							label: "名称"
-						}, null, 8, ["modelValue"]), T(N(V), {
+						}, null, 8, ["modelValue"]), w(M(B), {
 							modelValue: r.value.label,
 							"onUpdate:modelValue": t[1] ||= (e) => r.value.label = e,
 							dense: "",
@@ -473,74 +497,74 @@ var U = I("FormDesignerCanvas", {
 						}, null, 8, ["modelValue"])]),
 						_: 1
 					}),
-					T(N(Y), {
+					w(M(J), {
 						icon: "mdi-eject-circle",
 						label: "状态"
 					}, {
-						default: F(() => [C("div", tn, [T(N(B), {
+						default: P(() => [S("div", tn, [w(M(z), {
 							modelValue: r.value.disable,
 							"onUpdate:modelValue": t[2] ||= (e) => r.value.disable = e,
 							label: "Disable"
-						}, null, 8, ["modelValue"]), T(N(B), {
+						}, null, 8, ["modelValue"]), w(M(z), {
 							modelValue: r.value.readonly,
 							"onUpdate:modelValue": t[3] ||= (e) => r.value.readonly = e,
 							label: "Readonly"
 						}, null, 8, ["modelValue"])])]),
 						_: 1
 					}),
-					T(N(Y), {
+					w(M(J), {
 						icon: "mdi-image-edit",
 						label: "外观"
 					}, {
-						default: F(() => [C("div", nn, [
-							T(N(B), {
+						default: P(() => [S("div", nn, [
+							w(M(z), {
 								modelValue: r.value.dark,
 								"onUpdate:modelValue": t[4] ||= (e) => r.value.dark = e,
 								label: "Dark"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.filled,
 								"onUpdate:modelValue": t[5] ||= (e) => r.value.filled = e,
 								label: "Filled"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.outlined,
 								"onUpdate:modelValue": t[6] ||= (e) => r.value.outlined = e,
 								label: "Outlined"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.borderless,
 								"onUpdate:modelValue": t[7] ||= (e) => r.value.borderless = e,
 								label: "Borderless"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.standout,
 								"onUpdate:modelValue": t[8] ||= (e) => r.value.standout = e,
 								label: "Standout"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
-								modelValue: r.value[N(n).HideBottomSpace],
-								"onUpdate:modelValue": t[9] ||= (e) => r.value[N(n).HideBottomSpace] = e,
+							w(M(z), {
+								modelValue: r.value[M(n).HideBottomSpace],
+								"onUpdate:modelValue": t[9] ||= (e) => r.value[M(n).HideBottomSpace] = e,
 								label: "Hide Bottom Space"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.rounded,
 								"onUpdate:modelValue": t[10] ||= (e) => r.value.rounded = e,
 								label: "Rounded"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.square,
 								"onUpdate:modelValue": t[11] ||= (e) => r.value.square = e,
 								label: "Square"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.dense,
 								"onUpdate:modelValue": t[12] ||= (e) => r.value.dense = e,
 								label: "Dense"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
-								modelValue: r.value[N(n).ItemAligned],
-								"onUpdate:modelValue": t[13] ||= (e) => r.value[N(n).ItemAligned] = e,
+							w(M(z), {
+								modelValue: r.value[M(n).ItemAligned],
+								"onUpdate:modelValue": t[13] ||= (e) => r.value[M(n).ItemAligned] = e,
 								label: "Item Aligned"
 							}, null, 8, ["modelValue"])
 						])]),
@@ -551,32 +575,34 @@ var U = I("FormDesignerCanvas", {
 			});
 		};
 	}
-}), an = { class: "q-gutter-y-sm column" }, on = { class: "q-gutter-y-sm column" }, sn = /* @__PURE__ */ E({
+}), 
+// src/components/property-panels/HPasswordPanel.vue?vue&type=script&setup=true&lang.ts
+an = { class: "q-gutter-y-sm column" }, on = { class: "q-gutter-y-sm column" }, sn = /*@__PURE__*/ e({
 	name: "HPasswordPanel",
 	components: {
-		HExpansionItem: Y,
-		HSwitch: B,
-		HTextField: V
+		HExpansionItem: J,
+		HSwitch: z,
+		HTextField: B
 	},
 	__name: "HPasswordPanel",
 	props: { schema: {} },
 	setup(e) {
-		let t = e, n = Q, r = b(() => t.schema.attrs), i = b(() => t.schema.models);
+		let t = e, n = Q, r = y(() => t.schema.attrs), i = y(() => t.schema.models);
 		return (e, t) => {
 			let a = d;
-			return D(), x(a, { bordered: "" }, {
-				default: F(() => [
-					T(N(Y), {
+			return E(), b(a, { bordered: "" }, {
+				default: P(() => [
+					w(M(J), {
 						icon: "mdi-information",
 						label: "常规",
 						"default-opened": ""
 					}, {
-						default: F(() => [T(N(V), {
+						default: P(() => [w(M(B), {
 							modelValue: i.value.modelValue.name,
 							"onUpdate:modelValue": t[0] ||= (e) => i.value.modelValue.name = e,
 							dense: "",
 							label: "名称"
-						}, null, 8, ["modelValue"]), T(N(V), {
+						}, null, 8, ["modelValue"]), w(M(B), {
 							modelValue: r.value.label,
 							"onUpdate:modelValue": t[1] ||= (e) => r.value.label = e,
 							dense: "",
@@ -584,74 +610,74 @@ var U = I("FormDesignerCanvas", {
 						}, null, 8, ["modelValue"])]),
 						_: 1
 					}),
-					T(N(Y), {
+					w(M(J), {
 						icon: "mdi-eject-circle",
 						label: "状态"
 					}, {
-						default: F(() => [C("div", an, [T(N(B), {
+						default: P(() => [S("div", an, [w(M(z), {
 							modelValue: r.value.disable,
 							"onUpdate:modelValue": t[2] ||= (e) => r.value.disable = e,
 							label: "Disable"
-						}, null, 8, ["modelValue"]), T(N(B), {
+						}, null, 8, ["modelValue"]), w(M(z), {
 							modelValue: r.value.readonly,
 							"onUpdate:modelValue": t[3] ||= (e) => r.value.readonly = e,
 							label: "Readonly"
 						}, null, 8, ["modelValue"])])]),
 						_: 1
 					}),
-					T(N(Y), {
+					w(M(J), {
 						icon: "mdi-image-edit",
 						label: "外观"
 					}, {
-						default: F(() => [C("div", on, [
-							T(N(B), {
+						default: P(() => [S("div", on, [
+							w(M(z), {
 								modelValue: r.value.dark,
 								"onUpdate:modelValue": t[4] ||= (e) => r.value.dark = e,
 								label: "Dark"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.filled,
 								"onUpdate:modelValue": t[5] ||= (e) => r.value.filled = e,
 								label: "Filled"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.outlined,
 								"onUpdate:modelValue": t[6] ||= (e) => r.value.outlined = e,
 								label: "Outlined"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.borderless,
 								"onUpdate:modelValue": t[7] ||= (e) => r.value.borderless = e,
 								label: "Borderless"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.standout,
 								"onUpdate:modelValue": t[8] ||= (e) => r.value.standout = e,
 								label: "Standout"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
-								modelValue: r.value[N(n).HideBottomSpace],
-								"onUpdate:modelValue": t[9] ||= (e) => r.value[N(n).HideBottomSpace] = e,
+							w(M(z), {
+								modelValue: r.value[M(n).HideBottomSpace],
+								"onUpdate:modelValue": t[9] ||= (e) => r.value[M(n).HideBottomSpace] = e,
 								label: "Hide Bottom Space"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.rounded,
 								"onUpdate:modelValue": t[10] ||= (e) => r.value.rounded = e,
 								label: "Rounded"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.square,
 								"onUpdate:modelValue": t[11] ||= (e) => r.value.square = e,
 								label: "Square"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.dense,
 								"onUpdate:modelValue": t[12] ||= (e) => r.value.dense = e,
 								label: "Dense"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
-								modelValue: r.value[N(n).ItemAligned],
-								"onUpdate:modelValue": t[13] ||= (e) => r.value[N(n).ItemAligned] = e,
+							w(M(z), {
+								modelValue: r.value[M(n).ItemAligned],
+								"onUpdate:modelValue": t[13] ||= (e) => r.value[M(n).ItemAligned] = e,
 								label: "Item Aligned"
 							}, null, 8, ["modelValue"])
 						])]),
@@ -662,14 +688,14 @@ var U = I("FormDesignerCanvas", {
 			});
 		};
 	}
-}), cn = /*#__PURE__*/ G(E({
+}), cn = /*#__PURE__*/ W(e({
 	name: "HConditionVariable",
 	components: {
-		HExpansionItem: Y,
-		HTextField: V
+		HExpansionItem: J,
+		HTextField: B
 	},
 	setup(e) {
-		let { condition: t } = U(), n = [{
+		let { condition: t } = H(), n = [{
 			align: "center",
 			name: "label",
 			field: "calories",
@@ -679,7 +705,7 @@ var U = I("FormDesignerCanvas", {
 			name: "value",
 			field: "fat",
 			label: "值"
-		}], r = O([{
+		}], r = D([{
 			label: "option1",
 			value: !0
 		}, {
@@ -695,18 +721,20 @@ var U = I("FormDesignerCanvas", {
 			}
 		};
 	}
-}), [["render", function(e, t, n, r, i, a) {
-	let o = A("h-text-field"), s = l, c = m, u = ne, d = ae, f = ee, p = Y;
-	return D(), x(p, {
+}), [["render", 
+// src/components/property-elements/HConditionVariable.vue
+function(e, t, n, r, i, a) {
+	let o = k("h-text-field"), s = l, c = m, u = re, d = oe, f = te, p = J;
+	return E(), b(p, {
 		icon: "mdi-variable",
 		label: "流程变量"
 	}, {
-		default: F(() => [T(o, {
+		default: P(() => [w(o, {
 			modelValue: e.condition.variable,
 			"onUpdate:modelValue": t[0] ||= (t) => e.condition.variable = t,
 			dense: "",
 			label: "变量名称"
-		}, null, 8, ["modelValue"]), T(f, {
+		}, null, 8, ["modelValue"]), w(f, {
 			rows: e.tableRows,
 			columns: e.tableColumns,
 			"row-key": "name",
@@ -716,12 +744,12 @@ var U = I("FormDesignerCanvas", {
 			"hide-pagination": "",
 			"card-container-class": "q-ml-2"
 		}, {
-			body: F((t) => [T(d, { props: t }, {
-				default: F(() => [T(u, {
+			body: P((t) => [w(d, { props: t }, {
+				default: P(() => [w(u, {
 					key: "label",
 					props: t
 				}, {
-					default: F(() => [w(M(t.row.label) + " ", 1), T(c, {
+					default: P(() => [C(j(t.row.label) + " ", 1), w(c, {
 						modelValue: t.row.label,
 						"onUpdate:modelValue": [(e) => t.row.label = e, e.onModify],
 						title: "修改标签",
@@ -729,7 +757,7 @@ var U = I("FormDesignerCanvas", {
 						"label-set": "确定",
 						"label-cancel": "取消"
 					}, {
-						default: F((e) => [T(s, {
+						default: P((e) => [w(s, {
 							modelValue: e.value,
 							"onUpdate:modelValue": (t) => e.value = t,
 							dense: "",
@@ -738,11 +766,11 @@ var U = I("FormDesignerCanvas", {
 						_: 1
 					}, 8, ["modelValue", "onUpdate:modelValue"])]),
 					_: 2
-				}, 1032, ["props"]), T(u, {
+				}, 1032, ["props"]), w(u, {
 					key: "value",
 					props: t
 				}, {
-					default: F(() => [w(M(t.row.value), 1)]),
+					default: P(() => [C(j(t.row.value), 1)]),
 					_: 2
 				}, 1032, ["props"])]),
 				_: 2
@@ -751,41 +779,45 @@ var U = I("FormDesignerCanvas", {
 		}, 8, ["rows", "columns"])]),
 		_: 1
 	});
-}]]), ln = /*#__PURE__*/ G(E({
+}]]), ln = /*#__PURE__*/ W(e({
 	name: "HSheetPanel",
 	components: { HConditionVariable: cn }
-}), [["render", function(e, t, n, r, i, a) {
+}), [["render", 
+// src/components/property-panels/HSheetPanel.vue
+function(e, t, n, r, i, a) {
 	let o = cn, s = d;
-	return D(), x(s, { bordered: "" }, {
-		default: F(() => [T(o)]),
+	return E(), b(s, { bordered: "" }, {
+		default: P(() => [w(o)]),
 		_: 1
 	});
-}]]), un = { class: "q-gutter-y-sm column" }, dn = { class: "q-gutter-y-sm column" }, er = /* @__PURE__ */ E({
+}]]), 
+// src/components/property-panels/HTextareaPanel.vue?vue&type=script&setup=true&lang.ts
+un = { class: "q-gutter-y-sm column" }, dn = { class: "q-gutter-y-sm column" }, er = /*@__PURE__*/ e({
 	name: "HTextareaPanel",
 	components: {
-		HExpansionItem: Y,
-		HSwitch: B,
-		HTextField: V
+		HExpansionItem: J,
+		HSwitch: z,
+		HTextField: B
 	},
 	__name: "HTextareaPanel",
 	props: { schema: {} },
 	setup(e) {
-		let t = e, n = Q, r = b(() => t.schema.attrs), i = b(() => t.schema.models);
+		let t = e, n = Q, r = y(() => t.schema.attrs), i = y(() => t.schema.models);
 		return (e, t) => {
 			let a = d;
-			return D(), x(a, { bordered: "" }, {
-				default: F(() => [
-					T(N(Y), {
+			return E(), b(a, { bordered: "" }, {
+				default: P(() => [
+					w(M(J), {
 						icon: "mdi-information",
 						label: "常规",
 						"default-opened": ""
 					}, {
-						default: F(() => [T(N(V), {
+						default: P(() => [w(M(B), {
 							modelValue: i.value.modelValue.name,
 							"onUpdate:modelValue": t[0] ||= (e) => i.value.modelValue.name = e,
 							dense: "",
 							label: "名称"
-						}, null, 8, ["modelValue"]), T(N(V), {
+						}, null, 8, ["modelValue"]), w(M(B), {
 							modelValue: r.value.label,
 							"onUpdate:modelValue": t[1] ||= (e) => r.value.label = e,
 							dense: "",
@@ -793,74 +825,74 @@ var U = I("FormDesignerCanvas", {
 						}, null, 8, ["modelValue"])]),
 						_: 1
 					}),
-					T(N(Y), {
+					w(M(J), {
 						icon: "mdi-eject-circle",
 						label: "状态"
 					}, {
-						default: F(() => [C("div", un, [T(N(B), {
+						default: P(() => [S("div", un, [w(M(z), {
 							modelValue: r.value.disable,
 							"onUpdate:modelValue": t[2] ||= (e) => r.value.disable = e,
 							label: "Disable"
-						}, null, 8, ["modelValue"]), T(N(B), {
+						}, null, 8, ["modelValue"]), w(M(z), {
 							modelValue: r.value.readonly,
 							"onUpdate:modelValue": t[3] ||= (e) => r.value.readonly = e,
 							label: "Readonly"
 						}, null, 8, ["modelValue"])])]),
 						_: 1
 					}),
-					T(N(Y), {
+					w(M(J), {
 						icon: "mdi-image-edit",
 						label: "外观"
 					}, {
-						default: F(() => [C("div", dn, [
-							T(N(B), {
+						default: P(() => [S("div", dn, [
+							w(M(z), {
 								modelValue: r.value.dark,
 								"onUpdate:modelValue": t[4] ||= (e) => r.value.dark = e,
 								label: "Dark"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.filled,
 								"onUpdate:modelValue": t[5] ||= (e) => r.value.filled = e,
 								label: "Filled"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.outlined,
 								"onUpdate:modelValue": t[6] ||= (e) => r.value.outlined = e,
 								label: "Outlined"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.borderless,
 								"onUpdate:modelValue": t[7] ||= (e) => r.value.borderless = e,
 								label: "Borderless"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.standout,
 								"onUpdate:modelValue": t[8] ||= (e) => r.value.standout = e,
 								label: "Standout"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
-								modelValue: r.value[N(n).HideBottomSpace],
-								"onUpdate:modelValue": t[9] ||= (e) => r.value[N(n).HideBottomSpace] = e,
+							w(M(z), {
+								modelValue: r.value[M(n).HideBottomSpace],
+								"onUpdate:modelValue": t[9] ||= (e) => r.value[M(n).HideBottomSpace] = e,
 								label: "Hide Bottom Space"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.rounded,
 								"onUpdate:modelValue": t[10] ||= (e) => r.value.rounded = e,
 								label: "Rounded"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.square,
 								"onUpdate:modelValue": t[11] ||= (e) => r.value.square = e,
 								label: "Square"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.dense,
 								"onUpdate:modelValue": t[12] ||= (e) => r.value.dense = e,
 								label: "Dense"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
-								modelValue: r.value[N(n).ItemAligned],
-								"onUpdate:modelValue": t[13] ||= (e) => r.value[N(n).ItemAligned] = e,
+							w(M(z), {
+								modelValue: r.value[M(n).ItemAligned],
+								"onUpdate:modelValue": t[13] ||= (e) => r.value[M(n).ItemAligned] = e,
 								label: "Item Aligned"
 							}, null, 8, ["modelValue"])
 						])]),
@@ -871,32 +903,34 @@ var U = I("FormDesignerCanvas", {
 			});
 		};
 	}
-}), tr = { class: "q-gutter-y-sm column" }, nr = { class: "q-gutter-y-sm column" }, rr = /* @__PURE__ */ E({
+}), 
+// src/components/property-panels/HTextFieldPanel.vue?vue&type=script&setup=true&lang.ts
+tr = { class: "q-gutter-y-sm column" }, nr = { class: "q-gutter-y-sm column" }, rr = /*@__PURE__*/ e({
 	name: "HTextFieldPanel",
 	components: {
-		HExpansionItem: Y,
-		HSwitch: B,
-		HTextField: V
+		HExpansionItem: J,
+		HSwitch: z,
+		HTextField: B
 	},
 	__name: "HTextFieldPanel",
 	props: { schema: {} },
 	setup(e) {
-		let t = e, n = Q, r = b(() => t.schema.attrs), i = b(() => t.schema.models);
+		let t = e, n = Q, r = y(() => t.schema.attrs), i = y(() => t.schema.models);
 		return (e, t) => {
 			let a = d;
-			return D(), x(a, { bordered: "" }, {
-				default: F(() => [
-					T(N(Y), {
+			return E(), b(a, { bordered: "" }, {
+				default: P(() => [
+					w(M(J), {
 						icon: "mdi-information",
 						label: "常规",
 						"default-opened": ""
 					}, {
-						default: F(() => [T(N(V), {
+						default: P(() => [w(M(B), {
 							modelValue: i.value.modelValue.name,
 							"onUpdate:modelValue": t[0] ||= (e) => i.value.modelValue.name = e,
 							dense: "",
 							label: "名称"
-						}, null, 8, ["modelValue"]), T(N(V), {
+						}, null, 8, ["modelValue"]), w(M(B), {
 							modelValue: r.value.label,
 							"onUpdate:modelValue": t[1] ||= (e) => r.value.label = e,
 							dense: "",
@@ -904,74 +938,74 @@ var U = I("FormDesignerCanvas", {
 						}, null, 8, ["modelValue"])]),
 						_: 1
 					}),
-					T(N(Y), {
+					w(M(J), {
 						icon: "mdi-eject-circle",
 						label: "状态"
 					}, {
-						default: F(() => [C("div", tr, [T(N(B), {
+						default: P(() => [S("div", tr, [w(M(z), {
 							modelValue: r.value.disable,
 							"onUpdate:modelValue": t[2] ||= (e) => r.value.disable = e,
 							label: "Disable"
-						}, null, 8, ["modelValue"]), T(N(B), {
+						}, null, 8, ["modelValue"]), w(M(z), {
 							modelValue: r.value.readonly,
 							"onUpdate:modelValue": t[3] ||= (e) => r.value.readonly = e,
 							label: "Readonly"
 						}, null, 8, ["modelValue"])])]),
 						_: 1
 					}),
-					T(N(Y), {
+					w(M(J), {
 						icon: "mdi-image-edit",
 						label: "外观"
 					}, {
-						default: F(() => [C("div", nr, [
-							T(N(B), {
+						default: P(() => [S("div", nr, [
+							w(M(z), {
 								modelValue: r.value.dark,
 								"onUpdate:modelValue": t[4] ||= (e) => r.value.dark = e,
 								label: "Dark"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.filled,
 								"onUpdate:modelValue": t[5] ||= (e) => r.value.filled = e,
 								label: "Filled"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.outlined,
 								"onUpdate:modelValue": t[6] ||= (e) => r.value.outlined = e,
 								label: "Outlined"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.borderless,
 								"onUpdate:modelValue": t[7] ||= (e) => r.value.borderless = e,
 								label: "Borderless"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.standout,
 								"onUpdate:modelValue": t[8] ||= (e) => r.value.standout = e,
 								label: "Standout"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
-								modelValue: r.value[N(n).HideBottomSpace],
-								"onUpdate:modelValue": t[9] ||= (e) => r.value[N(n).HideBottomSpace] = e,
+							w(M(z), {
+								modelValue: r.value[M(n).HideBottomSpace],
+								"onUpdate:modelValue": t[9] ||= (e) => r.value[M(n).HideBottomSpace] = e,
 								label: "Hide Bottom Space"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.rounded,
 								"onUpdate:modelValue": t[10] ||= (e) => r.value.rounded = e,
 								label: "Rounded"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.square,
 								"onUpdate:modelValue": t[11] ||= (e) => r.value.square = e,
 								label: "Square"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
+							w(M(z), {
 								modelValue: r.value.dense,
 								"onUpdate:modelValue": t[12] ||= (e) => r.value.dense = e,
 								label: "Dense"
 							}, null, 8, ["modelValue"]),
-							T(N(B), {
-								modelValue: r.value[N(n).ItemAligned],
-								"onUpdate:modelValue": t[13] ||= (e) => r.value[N(n).ItemAligned] = e,
+							w(M(z), {
+								modelValue: r.value[M(n).ItemAligned],
+								"onUpdate:modelValue": t[13] ||= (e) => r.value[M(n).ItemAligned] = e,
 								label: "Item Aligned"
 							}, null, 8, ["modelValue"])
 						])]),
@@ -982,41 +1016,45 @@ var U = I("FormDesignerCanvas", {
 			});
 		};
 	}
-}), ir = { class: "q-gutter-y-sm column" }, ar = { class: "q-gutter-y-sm column" }, or = /* @__PURE__ */ E({
+}), 
+// src/components/property-panels/HTimePanel.vue?vue&type=script&setup=true&lang.ts
+ir = { class: "q-gutter-y-sm column" }, ar = { class: "q-gutter-y-sm column" }, 
+// src/components/canvas-panel/HPropertyPanel.vue
+or = /*@__PURE__*/ e({
 	name: "HGeneratorLayout",
 	components: {
 		HSheetPanel: ln,
-		HFormInformation: K,
+		HFormInformation: G,
 		DATE_PICKER: rn,
 		PASSWORD: sn,
 		TEXT_AREA: er,
 		TEXT_FIELD: rr,
-		TIME_PICKER: /* @__PURE__ */ E({
+		TIME_PICKER: /*@__PURE__*/ e({
 			name: "HTimePanel",
 			components: {
-				HExpansionItem: Y,
-				HSwitch: B,
-				HTextField: V
+				HExpansionItem: J,
+				HSwitch: z,
+				HTextField: B
 			},
 			__name: "HTimePanel",
 			props: { schema: {} },
 			setup(e) {
-				let t = e, n = Q, r = b(() => t.schema.attrs), i = b(() => t.schema.models);
+				let t = e, n = Q, r = y(() => t.schema.attrs), i = y(() => t.schema.models);
 				return (e, t) => {
 					let a = d;
-					return D(), x(a, { bordered: "" }, {
-						default: F(() => [
-							T(N(Y), {
+					return E(), b(a, { bordered: "" }, {
+						default: P(() => [
+							w(M(J), {
 								icon: "mdi-information",
 								label: "常规",
 								"default-opened": ""
 							}, {
-								default: F(() => [T(N(V), {
+								default: P(() => [w(M(B), {
 									modelValue: i.value.modelValue.name,
 									"onUpdate:modelValue": t[0] ||= (e) => i.value.modelValue.name = e,
 									dense: "",
 									label: "名称"
-								}, null, 8, ["modelValue"]), T(N(V), {
+								}, null, 8, ["modelValue"]), w(M(B), {
 									modelValue: r.value.label,
 									"onUpdate:modelValue": t[1] ||= (e) => r.value.label = e,
 									dense: "",
@@ -1024,74 +1062,74 @@ var U = I("FormDesignerCanvas", {
 								}, null, 8, ["modelValue"])]),
 								_: 1
 							}),
-							T(N(Y), {
+							w(M(J), {
 								icon: "mdi-eject-circle",
 								label: "状态"
 							}, {
-								default: F(() => [C("div", ir, [T(N(B), {
+								default: P(() => [S("div", ir, [w(M(z), {
 									modelValue: r.value.disable,
 									"onUpdate:modelValue": t[2] ||= (e) => r.value.disable = e,
 									label: "Disable"
-								}, null, 8, ["modelValue"]), T(N(B), {
+								}, null, 8, ["modelValue"]), w(M(z), {
 									modelValue: r.value.readonly,
 									"onUpdate:modelValue": t[3] ||= (e) => r.value.readonly = e,
 									label: "Readonly"
 								}, null, 8, ["modelValue"])])]),
 								_: 1
 							}),
-							T(N(Y), {
+							w(M(J), {
 								icon: "mdi-image-edit",
 								label: "外观"
 							}, {
-								default: F(() => [C("div", ar, [
-									T(N(B), {
+								default: P(() => [S("div", ar, [
+									w(M(z), {
 										modelValue: r.value.dark,
 										"onUpdate:modelValue": t[4] ||= (e) => r.value.dark = e,
 										label: "Dark"
 									}, null, 8, ["modelValue"]),
-									T(N(B), {
+									w(M(z), {
 										modelValue: r.value.filled,
 										"onUpdate:modelValue": t[5] ||= (e) => r.value.filled = e,
 										label: "Filled"
 									}, null, 8, ["modelValue"]),
-									T(N(B), {
+									w(M(z), {
 										modelValue: r.value.outlined,
 										"onUpdate:modelValue": t[6] ||= (e) => r.value.outlined = e,
 										label: "Outlined"
 									}, null, 8, ["modelValue"]),
-									T(N(B), {
+									w(M(z), {
 										modelValue: r.value.borderless,
 										"onUpdate:modelValue": t[7] ||= (e) => r.value.borderless = e,
 										label: "Borderless"
 									}, null, 8, ["modelValue"]),
-									T(N(B), {
+									w(M(z), {
 										modelValue: r.value.standout,
 										"onUpdate:modelValue": t[8] ||= (e) => r.value.standout = e,
 										label: "Standout"
 									}, null, 8, ["modelValue"]),
-									T(N(B), {
-										modelValue: r.value[N(n).HideBottomSpace],
-										"onUpdate:modelValue": t[9] ||= (e) => r.value[N(n).HideBottomSpace] = e,
+									w(M(z), {
+										modelValue: r.value[M(n).HideBottomSpace],
+										"onUpdate:modelValue": t[9] ||= (e) => r.value[M(n).HideBottomSpace] = e,
 										label: "Hide Bottom Space"
 									}, null, 8, ["modelValue"]),
-									T(N(B), {
+									w(M(z), {
 										modelValue: r.value.rounded,
 										"onUpdate:modelValue": t[10] ||= (e) => r.value.rounded = e,
 										label: "Rounded"
 									}, null, 8, ["modelValue"]),
-									T(N(B), {
+									w(M(z), {
 										modelValue: r.value.square,
 										"onUpdate:modelValue": t[11] ||= (e) => r.value.square = e,
 										label: "Square"
 									}, null, 8, ["modelValue"]),
-									T(N(B), {
+									w(M(z), {
 										modelValue: r.value.dense,
 										"onUpdate:modelValue": t[12] ||= (e) => r.value.dense = e,
 										label: "Dense"
 									}, null, 8, ["modelValue"]),
-									T(N(B), {
-										modelValue: r.value[N(n).ItemAligned],
-										"onUpdate:modelValue": t[13] ||= (e) => r.value[N(n).ItemAligned] = e,
+									w(M(z), {
+										modelValue: r.value[M(n).ItemAligned],
+										"onUpdate:modelValue": t[13] ||= (e) => r.value[M(n).ItemAligned] = e,
 										label: "Item Aligned"
 									}, null, 8, ["modelValue"])
 								])]),
@@ -1106,14 +1144,14 @@ var U = I("FormDesignerCanvas", {
 	},
 	__name: "HPropertyPanel",
 	setup(e) {
-		let n = U(), { isInformationPanel: r, currentSchema: i, currentPanel: a } = rt(n), o = j("info"), s = j("display");
-		return (e, n) => {
-			let c = _, l = te, u = h, d = v, f = y, p = t;
-			return N(r) ? (D(), x(p, { key: 0 }, {
-				default: F(() => [
-					T(l, {
-						modelValue: o.value,
-						"onUpdate:modelValue": n[0] ||= (e) => o.value = e,
+		let t = H(), { isInformationPanel: n, currentSchema: r, currentPanel: i } = it(t), a = A("info"), o = A("display");
+		return (e, t) => {
+			let s = _, c = ne, l = h, u = v, d = ee, f = F;
+			return M(n) ? (E(), b(f, { key: 0 }, {
+				default: P(() => [
+					w(c, {
+						modelValue: a.value,
+						"onUpdate:modelValue": t[0] ||= (e) => a.value = e,
 						dense: "",
 						class: "text-grey",
 						"active-color": "primary",
@@ -1121,31 +1159,31 @@ var U = I("FormDesignerCanvas", {
 						align: "justify",
 						"narrow-indicator": ""
 					}, {
-						default: F(() => [T(c, {
+						default: P(() => [w(s, {
 							name: "info",
 							label: "信息"
 						})]),
 						_: 1
 					}, 8, ["modelValue"]),
-					T(u),
-					T(f, {
-						modelValue: o.value,
-						"onUpdate:modelValue": n[1] ||= (e) => o.value = e,
+					w(l),
+					w(d, {
+						modelValue: a.value,
+						"onUpdate:modelValue": t[1] ||= (e) => a.value = e,
 						animated: ""
 					}, {
-						default: F(() => [T(d, { name: "info" }, {
-							default: F(() => [T(N(K))]),
+						default: P(() => [w(u, { name: "info" }, {
+							default: P(() => [w(M(G))]),
 							_: 1
 						})]),
 						_: 1
 					}, 8, ["modelValue"])
 				]),
 				_: 1
-			})) : (D(), x(p, { key: 1 }, {
-				default: F(() => [
-					T(l, {
-						modelValue: s.value,
-						"onUpdate:modelValue": n[2] ||= (e) => s.value = e,
+			})) : (E(), b(f, { key: 1 }, {
+				default: P(() => [
+					w(c, {
+						modelValue: o.value,
+						"onUpdate:modelValue": t[2] ||= (e) => o.value = e,
 						dense: "",
 						class: "text-grey",
 						"active-color": "primary",
@@ -1153,32 +1191,32 @@ var U = I("FormDesignerCanvas", {
 						align: "justify",
 						"narrow-indicator": ""
 					}, {
-						default: F(() => [T(c, {
+						default: P(() => [w(s, {
 							name: "display",
 							label: "显示"
-						}), T(c, {
+						}), w(s, {
 							name: "sheet",
 							label: "表单"
 						})]),
 						_: 1
 					}, 8, ["modelValue"]),
-					T(u),
-					T(f, {
-						modelValue: s.value,
-						"onUpdate:modelValue": n[3] ||= (e) => s.value = e,
+					w(l),
+					w(d, {
+						modelValue: o.value,
+						"onUpdate:modelValue": t[3] ||= (e) => o.value = e,
 						animated: ""
 					}, {
-						default: F(() => [T(d, {
+						default: P(() => [w(u, {
 							name: "display",
 							class: "q-pa-none"
 						}, {
-							default: F(() => [(D(), x(nt(N(a)), { schema: N(i) }, null, 8, ["schema"]))]),
+							default: P(() => [(E(), b(rt(M(i)), { schema: M(r) }, null, 8, ["schema"]))]),
 							_: 1
-						}), T(d, {
+						}), w(u, {
 							name: "sheet",
 							class: "q-pa-none"
 						}, {
-							default: F(() => [T(N(ln))]),
+							default: P(() => [w(M(ln))]),
 							_: 1
 						})]),
 						_: 1
@@ -1188,11 +1226,13 @@ var U = I("FormDesignerCanvas", {
 			}));
 		};
 	}
-}), sr = E({
+}), 
+// src/components/canvas-panel/HWidgetPanel.vue?vue&type=script&lang.ts
+sr = e({
 	name: "HWidgetPanel",
-	components: { Draggable: H },
+	components: { Draggable: V },
 	setup() {
-		let e = z, t = U(), n = (e) => R.create(e);
+		let e = dt, t = H(), n = (e) => ct.create(e);
 		return {
 			widgetGroups: e,
 			cloneWidget: n,
@@ -1202,9 +1242,11 @@ var U = I("FormDesignerCanvas", {
 			}
 		};
 	}
-}), cr = { class: "widget-list" }, lr = { class: "widget-title" }, ur = ["onClick"], dr = { class: "widget-body" }, ei = /*#__PURE__*/ G(sr, [["render", function(e, t, n, r, i, a) {
-	let o = c, s = A("draggable");
-	return D(), S("div", cr, [(D(!0), S(oe, null, tt(e.widgetGroups, (t, n) => (D(), S("div", { key: n }, [C("div", lr, M(t.title), 1), T(s, {
+}), 
+// src/components/canvas-panel/HWidgetPanel.vue
+cr = { class: "widget-list" }, lr = { class: "widget-title" }, ur = ["onClick"], dr = { class: "widget-body" }, ei = /*#__PURE__*/ W(sr, [["render", function(e, t, n, r, i, a) {
+	let o = c, s = k("draggable");
+	return E(), x("div", cr, [(E(!0), x(se, null, nt(e.widgetGroups, (t, n) => (E(), x("div", { key: n }, [S("div", lr, j(t.title), 1), w(s, {
 		modelValue: t.list,
 		"onUpdate:modelValue": (e) => t.list = e,
 		"item-key": "schemaName",
@@ -1217,24 +1259,24 @@ var U = I("FormDesignerCanvas", {
 		},
 		clone: e.cloneWidget
 	}, {
-		item: F(({ element: t }) => [C("div", {
+		item: P(({ element: t }) => [S("div", {
 			class: "widget-item",
 			onClick: (n) => e.addWidget(t)
-		}, [C("div", dr, [T(o, { name: t.icon }, null, 8, ["name"]), w(" " + M(t.title), 1)])], 8, ur)]),
+		}, [S("div", dr, [w(o, { name: t.icon }, null, 8, ["name"]), C(" " + j(t.title), 1)])], 8, ur)]),
 		_: 1
 	}, 8, [
 		"modelValue",
 		"onUpdate:modelValue",
 		"clone"
 	])]))), 128))]);
-}], ["__scopeId", "data-v-ae3d4bd2"]]), $ = /*#__PURE__*/ G(E({
+}], ["__scopeId", "data-v-ae3d4bd2"]]), $ = /*#__PURE__*/ W(e({
 	name: "HDynamicForms",
 	components: {
 		HWidgetPanel: ei,
 		HPropertyPanel: or,
-		HCanvasContainer: en,
-		HFormPreviewDialog: X,
-		HFormUploadDialog: q
+		HCanvasContainer: Z,
+		HFormPreviewDialog: Y,
+		HFormUploadDialog: K
 	},
 	props: {
 		instance: {
@@ -1260,15 +1302,15 @@ var U = I("FormDesignerCanvas", {
 	},
 	emits: ["close"],
 	setup(e, { emit: t }) {
-		let n = O(!1), r = O(!1), i = O(!1), a = O(!1), o = W(), s = U();
-		return P(() => e.item, (t) => {
+		let n = D(!1), r = D(!1), i = D(!1), a = D(!1), o = U(), s = H();
+		return N(() => e.item, (t) => {
 			o.init(e.instance), s.loading(t);
 		}, {
 			deep: !0,
 			immediate: !0
-		}), P(() => s.isClosed, (e) => {
+		}), N(() => s.isClosed, (e) => {
 			e && t("close");
-		}), et(() => {
+		}), tt(() => {
 			o.$reset(), s.$reset();
 		}), {
 			leftDrawerOpen: n,
@@ -1283,82 +1325,84 @@ var U = I("FormDesignerCanvas", {
 			openUpload: a
 		};
 	}
-}), [["render", function(t, n, r, i, o, c) {
-	let l = e, d = ie, f = re, p = s, m = ei, h = a, g = or, _ = en, v = X, y = q, ee = u;
-	return D(), x(ee, {
+}), [["render", 
+// src/components/HDynamicForms.vue
+function(e, t, n, r, i, o) {
+	let c = T, l = ae, d = ie, f = s, p = ei, m = a, h = or, g = Z, _ = Y, v = K, ee = u;
+	return E(), b(ee, {
 		view: "lHr LpR lfr",
-		container: t.container,
+		container: e.container,
 		class: "bg-grey-2",
-		style: de(`height: ${t.height}`)
+		style: et(`height: ${e.height}`)
 	}, {
-		default: F(() => [
-			T(p, {
+		default: P(() => [
+			w(f, {
 				bordered: "",
 				class: "text-primary bg-white"
 			}, {
-				default: F(() => [T(f, null, {
-					default: F(() => [
-						T(l, {
+				default: P(() => [w(d, null, {
+					default: P(() => [
+						w(c, {
 							dense: "",
 							flat: "",
 							round: "",
 							icon: "menu",
-							onClick: n[0] ||= (e) => t.leftDrawerOpen = !t.leftDrawerOpen
+							onClick: t[0] ||= (t) => e.leftDrawerOpen = !e.leftDrawerOpen
 						}),
-						T(d, null, {
-							default: F(() => [w(M(t.title), 1)]),
+						w(l, null, {
+							default: P(() => [C(j(e.title), 1)]),
 							_: 1
 						}),
-						T(l, {
+						w(c, {
 							flat: "",
 							round: "",
 							dense: "",
 							icon: "mdi-eye",
 							class: "q-mr-xs",
-							onClick: n[1] ||= (e) => t.openPreview = !0
+							onClick: t[1] ||= (t) => e.openPreview = !0
 						}),
-						T(l, {
+						w(c, {
 							flat: "",
 							round: "",
 							dense: "",
 							icon: "mdi-cloud-upload",
-							onClick: n[2] ||= (e) => t.openUpload = !0
+							onClick: t[2] ||= (t) => e.openUpload = !0
 						})
 					]),
 					_: 1
 				})]),
 				_: 1
 			}),
-			T(h, {
+			w(m, {
 				"show-if-above": "",
-				modelValue: t.leftDrawerOpen,
-				"onUpdate:modelValue": n[3] ||= (e) => t.leftDrawerOpen = e,
+				modelValue: e.leftDrawerOpen,
+				"onUpdate:modelValue": t[3] ||= (t) => e.leftDrawerOpen = t,
 				side: "left",
 				behavior: "desktop",
 				bordered: ""
 			}, {
-				default: F(() => [T(m)]),
+				default: P(() => [w(p)]),
 				_: 1
 			}, 8, ["modelValue"]),
-			T(h, {
+			w(m, {
 				"show-if-above": "",
-				modelValue: t.rightDrawerOpen,
-				"onUpdate:modelValue": n[4] ||= (e) => t.rightDrawerOpen = e,
+				modelValue: e.rightDrawerOpen,
+				"onUpdate:modelValue": t[4] ||= (t) => e.rightDrawerOpen = t,
 				side: "right",
 				behavior: "desktop",
 				bordered: ""
 			}, {
-				default: F(() => [T(g)]),
+				default: P(() => [w(h)]),
 				_: 1
 			}, 8, ["modelValue"]),
-			T(_),
-			T(v, {
-				modelValue: t.openPreview,
-				"onUpdate:modelValue": n[5] ||= (e) => t.openPreview = e
+			w(g),
+			w(_, {
+				modelValue: e.openPreview,
+				"onUpdate:modelValue": t[5] ||= (t) => e.openPreview = t
 			}, null, 8, ["modelValue"]),
-			T(y, {
-				modelValue: t.openUpload,
-				"onUpdate:modelValue": n[6] ||= (e) => t.openUpload = e
+			w(v, {
+				modelValue: e.openUpload,
+				"onUpdate:modelValue": t[6] ||= (t) => e.openUpload = t
 			}, null, 8, ["modelValue"])
 		]),
 		_: 1
@@ -1372,4 +1416,4 @@ $.install = (e) => {
 var ti = [$], ni = { install: (e) => {
 	ti.map((t) => e.component(t.name, t));
 } };
-export { Q as Attributes, R as ElementUtils, $ as HDynamicForms, at as Swal, z as WIDGET_DEFINITIONS, ni as default, st as toast };
+export { Q as Attributes, ct as ElementUtils, $ as HDynamicForms, n as Swal, dt as WIDGET_DEFINITIONS, ni as default, r as toast };

@@ -1,29 +1,30 @@
-import { Fragment as e, computed as t, createElementBlock as n, createVNode as r, defineComponent as i, h as a, openBlock as o, reactive as s, renderList as c, resolveComponent as l, watch as u } from "vue";
+import { Fragment as e, computed as t, createElementBlock as n, createVNode as r, defineComponent as i, h, openBlock as o, reactive as s, renderList as c, resolveComponent as l, watch as u } from "vue";
 import { nanoid as d } from "nanoid";
 import { cloneDeep as f, isEmpty as p } from "lodash-es";
-import { QIcon as m, QInput as h, QItem as g, QItemSection as _, QList as v } from "quasar";
-// src/lib/core/engine.ts
-var y = (e) => "onUpdate:" + e, b = (e) => "update:" + e, x = (e, t, n) => {
-	let r = y(e), i = b(e), a = {};
-	return a[e] = t[e], a[r] = (e) => {
+import { QIcon as m, QInput as a, QItem as g, QItemSection as _, QList as v } from "quasar";
+var y = (e, t, n) => {
+	let r = ((e) => "onUpdate:" + e)(e), i = ((e) => "update:" + e)(e), h = {};
+	return h[e] = t[e], h[r] = (e) => {
 		n.emit(i, e);
-	}, { ...a };
-}, S = (e, t, n) => {
+	}, { ...h };
+}, b = (e, t, n) => {
 	let r = {};
 	return Object.keys(e).forEach((e) => {
-		let i = x(e, t, n);
+		let i = y(e, t, n);
 		r = Object.assign(r, i);
 	}), r;
-}, C = (e, t, n) => e.map((e) => {
+}, x = (e, t, n) => e.map((e) => {
 	let r = e.children ? e.children : [], i = e.models ? e.models : {}, o = {};
-	return i && (o = S(i, t, n)), e.children ? a(l(e.tag), {
+	return i && (o = b(i, t, n)), e.children ? h(l(e.tag), {
 		...e.attrs,
 		...o
-	}, () => C(r, t, n)) : a(l(e.tag), {
+	}, () => x(r, t, n)) : h(l(e.tag), {
 		...e.attrs,
 		...o
 	}, e.text ? () => e.text : () => {});
-}), w = {
+}), 
+// src/lib/settings/schema.ts
+S = {
 	TEXT_FIELD: {
 		name: "TEXT_FIELD",
 		schema: {
@@ -250,120 +251,122 @@ var y = (e) => "onUpdate:" + e, b = (e) => "update:" + e, x = (e, t, n) => {
 			models: {}
 		}
 	}
-}, T = [
+}, 
+// src/lib/settings/widgets.ts
+C = [
 	{
-		title: w.TEXT_FIELD.schema.title,
+		title: S.TEXT_FIELD.schema.title,
 		icon: "mdi-form-textbox",
 		name: "TextField",
 		document: "https://quasar.dev/vue-components/input",
-		schemaName: w.TEXT_FIELD.name
+		schemaName: S.TEXT_FIELD.name
 	},
 	{
-		title: w.TEXT_AREA.schema.title,
+		title: S.TEXT_AREA.schema.title,
 		icon: "mdi-form-textarea",
 		name: "TextArea",
 		document: "https://quasar.dev/vue-components/input",
-		schemaName: w.TEXT_AREA.name
+		schemaName: S.TEXT_AREA.name
 	},
 	{
-		title: w.PASSWORD.schema.title,
+		title: S.PASSWORD.schema.title,
 		icon: "mdi-form-textbox-password",
 		name: "Password",
 		document: "https://quasar.dev/vue-components/input",
-		schemaName: w.PASSWORD.name
+		schemaName: S.PASSWORD.name
 	}
-], E = [
+], w = [
 	{
-		title: w.DATE_PICKER.schema.title,
+		title: S.DATE_PICKER.schema.title,
 		icon: "mdi-calendar",
 		name: "Date",
 		document: "https://quasar.dev/vue-components/input",
-		schemaName: w.DATE_PICKER.name
+		schemaName: S.DATE_PICKER.name
 	},
 	{
-		title: w.TIME_PICKER.schema.title,
+		title: S.TIME_PICKER.schema.title,
 		icon: "mdi-clock-outline",
 		name: "Time",
 		document: "https://quasar.dev/vue-components/input",
-		schemaName: w.TIME_PICKER.name
+		schemaName: S.TIME_PICKER.name
 	},
 	{
-		title: w.SLIDER.schema.title,
+		title: S.SLIDER.schema.title,
 		icon: "mdi-tune-variant",
 		name: "Slider",
 		document: "https://vuetifyjs.com/zh-Hans/components/sliders/",
-		schemaName: w.SLIDER.name
+		schemaName: S.SLIDER.name
 	},
 	{
-		title: w.RANGE_SLIDER.schema.title,
+		title: S.RANGE_SLIDER.schema.title,
 		icon: "mdi-valve-closed",
 		name: "Range_Slider",
 		document: "https://vuetifyjs.com/zh-Hans/components/sliders/",
-		schemaName: w.RANGE_SLIDER.name
+		schemaName: S.RANGE_SLIDER.name
 	},
 	{
-		title: w.CHECKBOX.schema.title,
+		title: S.CHECKBOX.schema.title,
 		icon: "mdi-checkbox-marked",
 		name: "Checkbox",
 		document: "https://vuetifyjs.com/zh-Hans/components/checkboxes/",
-		schemaName: w.CHECKBOX.name
+		schemaName: S.CHECKBOX.name
 	},
 	{
-		title: w.SWITCHS.schema.title,
+		title: S.SWITCHS.schema.title,
 		icon: "mdi-toggle-switch",
 		name: "Switch",
 		document: "https://vuetifyjs.com/zh-Hans/components/switches/",
-		schemaName: w.SWITCHS.name
+		schemaName: S.SWITCHS.name
 	},
 	{
-		title: w.SELECT_SINGLE.schema.title,
+		title: S.SELECT_SINGLE.schema.title,
 		icon: "mdi-form-dropdown",
 		name: "Select",
 		document: "https://vuetifyjs.com/zh-Hans/components/selects/",
-		schemaName: w.SELECT_SINGLE.name
+		schemaName: S.SELECT_SINGLE.name
 	},
 	{
-		title: w.COMBOBOX.schema.title,
+		title: S.COMBOBOX.schema.title,
 		icon: "mdi-vector-difference-ab",
 		name: "Combobox",
 		document: "https://vuetifyjs.com/zh-Hans/components/combobox/",
-		schemaName: w.COMBOBOX.name
+		schemaName: S.COMBOBOX.name
 	},
 	{
-		title: w.RADIO.schema.title,
+		title: S.RADIO.schema.title,
 		icon: "mdi-checkbox-marked-circle",
 		name: "Select",
 		document: "https://vuetifyjs.com/zh-Hans/components/selection-controls/",
-		schemaName: w.RADIO.name
+		schemaName: S.RADIO.name
 	},
 	{
-		title: w.COLOR_PICKER.schema.title,
+		title: S.COLOR_PICKER.schema.title,
 		icon: "mdi-calendar",
 		name: "Select",
 		document: "https://vuetifyjs.com/zh-Hans/components/color-pickers/",
-		schemaName: w.COLOR_PICKER.name
+		schemaName: S.COLOR_PICKER.name
 	},
 	{
-		title: w.FILE_INPUT.schema.title,
+		title: S.FILE_INPUT.schema.title,
 		icon: "mdi-calendar",
 		name: "Select",
 		document: "https://vuetifyjs.com/zh-Hans/components/file-inputs/",
-		schemaName: w.FILE_INPUT.name
+		schemaName: S.FILE_INPUT.name
 	},
 	{
-		title: w.IMAGES.schema.title,
+		title: S.IMAGES.schema.title,
 		icon: "mdi-file-image",
 		name: "Image",
 		document: "https://vuetifyjs.com/zh-Hans/components/images/",
-		schemaName: w.IMAGES.name
+		schemaName: S.IMAGES.name
 	}
-], D = [{
+], T = [{
 	title: "输入型组件",
-	list: T
+	list: C
 }, {
 	title: "选择型组件",
-	list: E
-}], O = class e {
+	list: w
+}], E = class e {
 	static instance = new e();
 	constructor() {}
 	static getInstance() {
@@ -373,7 +376,7 @@ var y = (e) => "onUpdate:" + e, b = (e) => "update:" + e, x = (e, t, n) => {
 		return d();
 	}
 	getDefinition(e) {
-		return w[e];
+		return S[e];
 	}
 	setIdentityValues(e, t) {
 		let n = t + "_" + this.generateShortId();
@@ -395,7 +398,9 @@ var y = (e) => "onUpdate:" + e, b = (e) => "update:" + e, x = (e, t, n) => {
 		let t = f(e);
 		return this.setIdentityValues(t, e.config.name), t;
 	}
-}.getInstance(), k = i({
+}.getInstance(), 
+// src/components/HRendererEngine.vue
+D = i({
 	name: "HRendererEngine",
 	props: {
 		modelValue: { type: [
@@ -411,9 +416,9 @@ var y = (e) => "onUpdate:" + e, b = (e) => "update:" + e, x = (e, t, n) => {
 	},
 	setup(e, t) {
 		let n = e.schemas;
-		return () => C(n, e, t);
+		return () => x(n, e, t);
 	}
-}), A = /*#__PURE__*/ ((e, t) => {
+}), O = /*#__PURE__*/ ((e, t) => {
 	let n = e.__vccOpts || e;
 	for (let [e, r] of t) n[e] = r;
 	return n;
@@ -437,7 +442,7 @@ var y = (e) => "onUpdate:" + e, b = (e) => "update:" + e, x = (e, t, n) => {
 			set: (e) => {
 				n("update:modelValue", e);
 			}
-		}), i = (e) => e.schema.models.modelValue, a = (e) => {
+		}), i = (e) => e.schema.models.modelValue, h = (e) => {
 			switch (e) {
 				case "Number": return 0;
 				case "Array": return [];
@@ -448,7 +453,7 @@ var y = (e) => "onUpdate:" + e, b = (e) => "update:" + e, x = (e, t, n) => {
 			let t = {};
 			return e.elements && e.elements.map((e) => {
 				let n = i(e);
-				n.name && (t[n.name] = a(n.type));
+				n.name && (t[n.name] = h(n.type));
 			}), t;
 		})() : r.value);
 		return u(o, (e) => {
@@ -459,8 +464,10 @@ var y = (e) => "onUpdate:" + e, b = (e) => "update:" + e, x = (e, t, n) => {
 			state: o
 		};
 	}
-}), [["render", function(t, i, a, s, l, u) {
-	let d = k;
+}), [["render", 
+// src/components/HRendererForm.vue
+function(t, i, h, s, l, u) {
+	let d = D;
 	return o(!0), n(e, null, c(t.elements, (e) => (o(), n("div", { key: e.id }, [r(d, {
 		modelValue: t.state[t.getDefaultModel(e).name],
 		"onUpdate:modelValue": (n) => t.state[t.getDefaultModel(e).name] = n,
@@ -471,19 +478,19 @@ var y = (e) => "onUpdate:" + e, b = (e) => "update:" + e, x = (e, t, n) => {
 		"schemas"
 	])]))), 128);
 }]]);
-A.install = (e) => {
-	e.component(A.name, A);
-}, k.install = (e) => {
-	e.component(k.name, k);
+O.install = (e) => {
+	e.component(O.name, O);
+}, D.install = (e) => {
+	e.component(D.name, D);
 };
 // src/index.ts
-var j = [
+var k = [
 	m,
 	v,
 	g,
 	_,
-	h
-], M = [k, A], N = { install: (e) => {
-	M.map((t) => e.component(t.name, t)), j.map((t) => e.component(t.name, t));
+	a
+], A = [D, O], j = { install: (e) => {
+	A.map((t) => e.component(t.name, t)), k.map((t) => e.component(t.name, t));
 } };
-export { O as ElementUtils, k as HRendererEngine, A as HRendererForm, w as SCHEMA_DEFINITIONS, D as WIDGET_DEFINITIONS, N as default, C as renderSchema };
+export { E as ElementUtils, D as HRendererEngine, O as HRendererForm, S as SCHEMA_DEFINITIONS, T as WIDGET_DEFINITIONS, j as default, x as renderSchema };

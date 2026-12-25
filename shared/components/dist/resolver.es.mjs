@@ -32,11 +32,11 @@ function t() {
 			if (t.startsWith("H") && function(t) {
 				return e.includes(t);
 			}(t)) {
-				let e = t, n = ["@herodotus-cloud/components/style.css"];
+				let e = ["@herodotus-cloud/components/style.css"];
 				return {
-					name: e,
+					name: t,
 					from: "@herodotus-cloud/components",
-					sideEffects: n.length > 0 ? n : void 0
+					sideEffects: e.length > 0 ? e : void 0
 				};
 			}
 		}

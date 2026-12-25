@@ -1,5 +1,11 @@
 # @herodotus-cloud/form-apis
 
+## 5.2.1
+
+### Patch Changes
+
+- 版本发布
+
 ## 5.2.0
 
 ### Minor Changes
