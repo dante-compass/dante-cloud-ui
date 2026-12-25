@@ -27,7 +27,9 @@ var a = class extends n {
 	delete(e) {
 		return this.getConfig().getHttp().delete(this.getIdPath(e));
 	}
-}, o = class e extends a {
+}, 
+// src/lib/modules/process.ts
+o = class e extends a {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -60,7 +62,9 @@ var a = class extends n {
 	getBaseAddress() {
 		return this.getConfig().getBpmn(!0, !0) + "/process-specifics";
 	}
-}, l = class e {
+}, 
+// src/lib/main.ts
+l = class e {
 	static instance;
 	config = {};
 	constructor(e) {

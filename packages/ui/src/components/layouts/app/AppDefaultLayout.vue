@@ -6,7 +6,7 @@
       message
     ></h-app-header>
 
-    <layout-left-drawer :items="menuItems"></layout-left-drawer>
+    <layout-left-drawer ></layout-left-drawer>
 
     <layout-right-drawer></layout-right-drawer>
 
@@ -16,7 +16,7 @@
 
 <script setup lang="ts">
 import { useQuasar } from "quasar";
-import { useSettingsStore, useElementStore } from "@herodotus/framework";
+import { useSettingsStore } from "@herodotus/framework";
 
 import { HAppHeader, LayoutContainer, LayoutLeftDrawer, LayoutRightDrawer } from "../common";
 
@@ -27,10 +27,4 @@ defineOptions({
 
 const settings = useSettingsStore();
 const $q = useQuasar();
-
-const store = useElementStore();
-
-const menuItems = computed(() => {
-  return store.appMenus;
-});
 </script>

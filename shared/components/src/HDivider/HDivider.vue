@@ -1,7 +1,7 @@
 <template>
   <h-container mode="three" :offset="offset" :wider="wider" align="center">
     <template #left><q-separator /></template>
-    <h-label :text="label" :weight="weight"></h-label>
+    <h-label :text="label" :weight="weight" align="center"></h-label>
     <template #right>
       <q-separator />
     </template>

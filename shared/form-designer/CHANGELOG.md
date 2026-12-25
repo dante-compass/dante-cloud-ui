@@ -1,5 +1,15 @@
 # @herodotus-cloud/form-designer
 
+## 5.2.1
+
+### Patch Changes
+
+- 版本发布
+- Updated dependencies
+  - @herodotus-cloud/components@5.2.1
+  - @herodotus-cloud/form-apis@5.2.1
+  - @herodotus-cloud/form-engine@5.2.1
+
 ## 5.2.0
 
 ### Minor Changes

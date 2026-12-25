@@ -47,7 +47,9 @@ var f = class {
 		let e = this.getWellFormedAddress();
 		return e += "/" + this.id, e = this.appendAction(e), e += "/" + this.relationId;
 	}
-}, h = class extends i {
+}, 
+// src/lib/base/service.ts
+h = class extends i {
 	getCountAddress() {
 		return this.getBaseAddress() + "/count";
 	}
@@ -167,7 +169,9 @@ var f = class {
 			});
 		});
 	}
-}, y = class extends v {}, b = class e extends _ {
+}, y = class extends v {}, 
+// src/lib/modules/deployment.ts
+b = class e extends _ {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -209,7 +213,9 @@ var f = class {
 		let e = this.getBaseAddress() + "/registered";
 		return this.getConfig().getHttp().get(e);
 	}
-}, x = class e extends _ {
+}, 
+// src/lib/modules/process-definition.ts
+x = class e extends _ {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -279,7 +285,9 @@ var f = class {
 	restartAsync(e, t) {
 		return this.getConfig().getHttp().post(this.createAddressById(e, "restart-async"), t);
 	}
-}, S = class e extends y {
+}, 
+// src/lib/modules/process-instance.ts
+S = class e extends y {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -342,7 +350,9 @@ var f = class {
 		let t = this.getBaseAddress() + "suspended-async";
 		return this.getConfig().getHttp().post(t, e);
 	}
-}, C = class e extends y {
+}, 
+// src/lib/modules/task/main.ts
+C = class e extends y {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -401,7 +411,9 @@ var f = class {
 	handleBpmnEscalation(e, t) {
 		return this.getConfig().getHttp().post(this.createAddressById(e, "bpmnEscalation"), t);
 	}
-}, w = class e extends v {
+}, 
+// src/lib/modules/history/activity-instance.ts
+w = class e extends v {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -412,7 +424,9 @@ var f = class {
 	getBaseAddress() {
 		return this.getConfig().getBpmn() + "/history/activity-instance";
 	}
-}, T = class e extends v {
+}, 
+// src/lib/modules/history/process-instance.ts
+T = class e extends v {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -423,7 +437,9 @@ var f = class {
 	getBaseAddress() {
 		return this.getConfig().getBpmn() + "/history/process-instance";
 	}
-}, E = class e extends v {
+}, 
+// src/lib/modules/history/task.ts
+E = class e extends v {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -434,7 +450,9 @@ var f = class {
 	getBaseAddress() {
 		return this.getConfig().getBpmn() + "/history/task";
 	}
-}, D = class e extends y {
+}, 
+// src/lib/modules/group.ts
+D = class e extends y {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -474,7 +492,9 @@ var f = class {
 	deleteByRelation(e, t) {
 		return this.getConfig().getHttp().delete(this.getRelationAddress(e, t));
 	}
-}, k = class e extends _ {
+}, 
+// src/lib/modules/tenant.ts
+k = class e extends _ {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -534,7 +554,9 @@ var f = class {
 	deleteByRelation(e, t) {
 		return this.getConfig().getHttp().delete(this.getRelationAddress(e, t));
 	}
-}, M = class e extends g {
+}, 
+// src/lib/modules/user.ts
+M = class e extends g {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -548,7 +570,9 @@ var f = class {
 	getCreateAddress() {
 		return this.getBaseAddress() + "/create";
 	}
-}, N = class e {
+}, 
+// src/lib/main.ts
+N = class e {
 	static instance;
 	config = {};
 	constructor(e) {

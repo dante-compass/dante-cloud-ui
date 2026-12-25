@@ -1,6 +1,6 @@
 {
   "name": "@herodotus-cloud/components",
-  "version": "5.2.0",
+  "version": "5.2.1",
   "description": "",
   "keywords": [],
   "author": "",
@@ -40,6 +40,6 @@
   },
   "dependencies": {
     "@mdi/js": "^7.4.47",
-    "quasar": "^2.36.0"
+    "quasar": "^2.37.0"
   }
 }

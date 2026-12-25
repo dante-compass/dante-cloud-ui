@@ -3,7 +3,7 @@
     <q-expansion-item
       v-if="!hasChildren(item)"
       :label="item.title"
-      :icon="item.prependIcon"
+      :icon="item.unactivatedIcon"
       :to="item.to"
       :header-inset-level="level"
       expand-separator
@@ -12,24 +12,33 @@
     <q-expansion-item
       v-else
       :label="item.title"
-      :icon="item.prependIcon"
+      :group="item.title"
       :header-inset-level="level"
       :header-class="isActive(item) ? 'expansion-item--active' : ''"
       :model-value="isActive(item)"
       expand-separator
     >
-      <layout-menu-items :items="item.children!" :level="level + 0.5"></layout-menu-items>
+      <template #header="{ expanded }">
+        <q-item-section avatar ">
+          <q-icon :name="getIcon(item, expanded)" />
+        </q-item-section>
+        <q-item-section>{{ item.title }}</q-item-section>
+      </template>
+      <template #default>
+        <layout-menu-items :items="item.children!" :level="level + 0.5"></layout-menu-items>
+      </template>
     </q-expansion-item>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { MenuItem } from "@herodotus/framework";
+import type { MenuItem } from '@herodotus/framework';
 
-import { useRoute } from "vue-router";
-import { isEmpty } from "lodash-es";
+import { useTabsViewStore } from '@herodotus/framework';
 
-defineOptions({ name: "LayoutMenuItems" });
+import { isEmpty, findIndex } from 'lodash-es';
+
+defineOptions({ name: 'LayoutMenuItems' });
 
 interface Props {
   items: Array<MenuItem>;
@@ -38,12 +47,37 @@ interface Props {
 
 defineProps<Props>();
 
-const thisRoute = useRoute();
+const tabsViewStore = useTabsViewStore();
 
-const isActive = (item: MenuItem) => thisRoute.matched.some((matchedItem) => matchedItem.path === item.to);
+const currentActiveTab = computed(() => {
+  return tabsViewStore.activatedTab;
+});
+
+const isActive = (item: MenuItem) => {
+  if (item.children) {
+    const index = findIndex(item.children, (subItem) => {
+      return subItem.title === currentActiveTab.value.meta.title;
+    });
+    return index !== -1;
+  }
+
+  return false;
+};
 
 const hasChildren = (item: MenuItem) => {
   return !isEmpty(item.children);
+};
+
+const getIcon = (item: MenuItem, expanded: boolean) => {
+  const unactivatedIcon = item.unactivatedIcon;
+  const activatedIcon = item.activatedIcon;
+
+  if (expanded) {
+    if (activatedIcon) {
+      return activatedIcon;
+    }
+  }
+  return unactivatedIcon;
 };
 </script>
 
